@@ -1,0 +1,1364 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Surname Atlas — A Graph System of Chinese Surnames | 中华姓氏图谱</title>
+<meta name="description" content="A data-driven graph system of Chinese surnames: top 30 by population, 5 origin pathways, 5 migration waves, surname relationship network, regional distribution, dialect overlay, comparison engine, exploration search, and future-projection. Bilingual EN / 中文.">
+<meta name="keywords" content="Chinese surnames, 百家姓, surname migration, Han migration, surname history, genealogy graph, 姓氏图谱, surname atlas, 中华姓氏">
+<meta name="author" content="Gewenbo">
+<link rel="canonical" href="https://surnames.psyverse.fun/">
+<link rel="alternate" hreflang="en" href="https://surnames.psyverse.fun/">
+<link rel="alternate" hreflang="zh-CN" href="https://surnames.psyverse.fun/">
+<link rel="alternate" hreflang="x-default" href="https://surnames.psyverse.fun/">
+<meta property="og:title" content="Surname Atlas — A Graph System of Chinese Surnames">
+<meta property="og:description" content="9 modules covering origin, migration, distribution, network, history, dialect, comparison, exploration, and future projection.">
+<meta property="og:url" content="https://surnames.psyverse.fun/">
+<meta property="og:site_name" content="Psyverse">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="zh_CN">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Surname Atlas · 中华姓氏图谱">
+<meta name="twitter:description" content="A graph system of Chinese surnames.">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#160d08">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Surname Atlas","alternateName":"中华姓氏图谱","description":"A data-driven graph system of Chinese surnames.","url":"https://surnames.psyverse.fun/","inLanguage":["en","zh-CN"],"author":{"@type":"Person","name":"Gewenbo","url":"https://psyverse.fun/"},"publisher":{"@type":"Organization","name":"Psyverse","url":"https://psyverse.fun/"}}</script>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='4' fill='%23160d08'/><text x='50%25' y='52%25' font-family='serif' font-size='20' font-weight='600' text-anchor='middle' dominant-baseline='central' fill='%23d4a956'>姓</text></svg>">
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Sans:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Noto+Sans+SC:wght@300;400;500;700&family=Noto+Serif+SC:ital,wght@0,400;0,500;0,700;1,400&display=swap" rel="stylesheet">
+<script src="https://analytics-dashboard-two-blue.vercel.app/tracker.js" defer></script>
+<style>
+:root{
+  --ink:#160d08; --ink-2:#1f1610; --ink-3:#2a1f17; --rim:#3d2d22;
+  --paper:#e8d8b6; --paper-2:rgba(232,216,182,.66); --paper-3:rgba(232,216,182,.32);
+  --line:rgba(232,216,182,.13); --line-strong:rgba(232,216,182,.28);
+  --gold:#d4a956;          /* signature gold */
+  --cinnabar:#c64238;      /* imperial red */
+  --jade:#7fa890;          /* jade green */
+  --azure:#6c8db8;         /* river blue */
+  --plum:#9c5b7a;          /* migration plum */
+  --amber:#e0a04a;
+  --display:'EB Garamond',serif;
+  --sans:'IBM Plex Sans',system-ui,sans-serif;
+  --mono:'JetBrains Mono',monospace;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{
+  background:var(--ink);color:var(--paper);
+  font-family:var(--display);font-size:1.05rem;line-height:1.7;-webkit-font-smoothing:antialiased;
+  min-height:100vh;overflow-x:hidden;
+}
+body.zh{font-family:'Noto Serif SC',serif;}
+body.zh .display{font-family:'Noto Serif SC',serif;}
+.display{font-family:var(--display);letter-spacing:-.012em;}
+.mono{font-family:var(--mono);}
+.sans{font-family:var(--sans);}
+a{color:var(--gold);text-decoration:none;}
+a:hover{color:var(--cinnabar);}
+
+.bg{position:fixed;inset:0;z-index:-1;
+  background:
+    radial-gradient(circle at 22% 18%,rgba(212,169,86,.06) 0%,transparent 45%),
+    radial-gradient(circle at 78% 82%,rgba(198,66,56,.05) 0%,transparent 45%),
+    var(--ink);}
+.bg::after{content:"";position:absolute;inset:0;
+  background-image:url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='6' height='6'%3E%3Crect width='6' height='6' fill='%23e8d8b6' opacity='.012'/%3E%3C/svg%3E");}
+
+.nav{position:fixed;top:0;left:0;right:0;z-index:50;
+  background:rgba(22,13,8,.85);backdrop-filter:blur(14px);
+  border-bottom:1px solid var(--line);}
+.nav-inner{max-width:1320px;margin:0 auto;padding:14px 32px;
+  display:flex;align-items:center;gap:20px;}
+.brand{display:flex;align-items:center;gap:12px;font-weight:500;}
+.brand-mark{width:38px;height:38px;background:var(--ink-2);border:1px solid var(--gold);
+  display:grid;place-items:center;font-family:'Noto Serif SC',serif;font-size:1.4rem;color:var(--gold);font-weight:700;}
+.brand-text{font-family:var(--display);font-size:1.32rem;font-weight:500;letter-spacing:-.005em;}
+.brand-text small{display:block;font-family:var(--mono);font-size:.66rem;color:var(--paper-3);letter-spacing:.16em;text-transform:uppercase;margin-top:1px;}
+.nav-links{display:flex;gap:18px;margin-left:auto;flex-wrap:wrap;}
+.nav-links a{color:var(--paper-2);font-size:.78rem;font-weight:500;
+  transition:color .15s;font-family:var(--mono);text-transform:lowercase;letter-spacing:.04em;}
+.nav-links a:hover{color:var(--gold);}
+.lang-btn{padding:6px 14px;border:1px solid var(--line-strong);background:transparent;
+  color:var(--paper);border-radius:0;font-family:var(--mono);font-size:.78rem;cursor:pointer;
+  transition:all .15s;letter-spacing:.06em;}
+.lang-btn:hover{border-color:var(--gold);color:var(--gold);}
+@media(max-width:1100px){.nav-links{display:none;}}
+
+section{padding:110px 32px;position:relative;}
+.wrap{max-width:1320px;margin:0 auto;}
+.eyebrow{display:inline-block;font-family:var(--mono);font-size:.74rem;
+  color:var(--gold);letter-spacing:.22em;text-transform:uppercase;
+  padding:5px 0 5px 18px;border-left:2px solid var(--gold);margin-bottom:24px;}
+h1{font-family:var(--display);font-size:clamp(2.8rem,7vw,6rem);
+  line-height:1;letter-spacing:-.025em;margin-bottom:24px;font-weight:500;}
+h1 .it{font-style:italic;color:var(--gold);}
+h2{font-family:var(--display);font-size:clamp(2rem,4.6vw,3.6rem);
+  line-height:1.05;letter-spacing:-.02em;margin-bottom:14px;font-weight:500;}
+h3{font-family:var(--display);font-size:1.5rem;font-weight:500;margin-bottom:8px;}
+h4{font-family:var(--mono);font-size:.74rem;font-weight:500;
+  letter-spacing:.18em;text-transform:uppercase;color:var(--gold);
+  margin-bottom:14px;}
+.lede{font-size:1.18rem;color:var(--paper-2);max-width:820px;line-height:1.75;font-style:italic;}
+.lede em{color:var(--cinnabar);}
+.section-head{margin-bottom:48px;max-width:840px;}
+
+/* HERO */
+.hero{padding:170px 32px 80px;}
+.hero h1{max-width:1200px;}
+.hero h1 small{display:block;font-family:var(--mono);font-size:.96rem;font-weight:400;color:var(--paper-3);letter-spacing:.08em;margin-top:18px;}
+.hero .lede{margin-bottom:36px;font-size:1.22rem;}
+.cta-row{display:flex;gap:12px;flex-wrap:wrap;}
+.btn{padding:13px 26px;border-radius:0;font-family:var(--mono);font-size:.82rem;
+  font-weight:500;cursor:pointer;transition:all .2s;
+  display:inline-flex;align-items:center;gap:8px;border:1px solid transparent;letter-spacing:.04em;}
+.btn-pri{background:var(--gold);color:var(--ink);}
+.btn-pri:hover{background:var(--cinnabar);color:white;}
+.btn-sec{background:transparent;border-color:var(--line-strong);color:var(--paper);}
+.btn-sec:hover{border-color:var(--gold);color:var(--gold);}
+
+.kpi-row{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;margin-top:60px;border:1px solid var(--line);background:var(--line);}
+@media(max-width:780px){.kpi-row{grid-template-columns:repeat(2,1fr);}}
+.kpi{padding:22px 24px;background:var(--ink-2);position:relative;}
+.kpi::before{content:"";position:absolute;top:0;left:0;right:0;height:2px;background:var(--gold);}
+.kpi:nth-child(2)::before{background:var(--cinnabar);}
+.kpi:nth-child(3)::before{background:var(--plum);}
+.kpi:nth-child(4)::before{background:var(--jade);}
+.kpi .lbl{font-family:var(--mono);font-size:.7rem;letter-spacing:.16em;text-transform:uppercase;color:var(--paper-3);margin-bottom:8px;}
+.kpi .val{font-family:var(--display);font-size:2rem;color:var(--gold);line-height:1;}
+.kpi .dt{font-family:var(--mono);font-size:.72rem;color:var(--paper-3);margin-top:6px;}
+
+/* MODULE 1 — DATABASE */
+.db-stage{margin-top:30px;background:var(--ink-2);border:1px solid var(--line);padding:30px;}
+.db-controls{display:grid;grid-template-columns:1fr auto auto;gap:10px;margin-bottom:18px;}
+@media(max-width:700px){.db-controls{grid-template-columns:1fr;}}
+.db-search{padding:12px 16px;background:var(--ink);border:1px solid var(--line-strong);color:var(--paper);font-family:var(--display);font-size:1.05rem;font-style:italic;outline:none;}
+.db-search:focus{border-color:var(--gold);}
+.db-sort{padding:11px 14px;background:var(--ink);border:1px solid var(--line-strong);color:var(--paper);font-family:var(--mono);font-size:.84rem;outline:none;cursor:pointer;}
+.db-table{display:flex;flex-direction:column;gap:1px;background:var(--line);border:1px solid var(--line);}
+.db-row{display:grid;grid-template-columns:50px 60px 1fr 90px 110px 1fr 90px;gap:14px;padding:14px 18px;background:var(--ink);align-items:center;cursor:pointer;transition:background .15s;}
+.db-row.head{background:var(--ink-3);font-family:var(--mono);font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;color:var(--paper-3);cursor:default;}
+.db-row:hover:not(.head){background:rgba(212,169,86,.04);}
+.db-row .rank{font-family:var(--display);font-size:1.5rem;color:var(--gold);font-weight:600;}
+.db-row .ch{font-family:'Noto Serif SC',serif;font-size:1.8rem;color:var(--paper);font-weight:700;text-align:center;}
+.db-row .name{font-family:var(--display);font-size:.96rem;}
+.db-row .name small{display:block;font-family:var(--mono);font-size:.74rem;color:var(--paper-3);font-style:italic;margin-top:2px;}
+.db-row .pop{font-family:var(--mono);font-size:.86rem;color:var(--cinnabar);text-align:right;font-weight:500;}
+.db-row .meter{height:6px;background:var(--rim);overflow:hidden;}
+.db-row .meter div{height:100%;background:linear-gradient(90deg,var(--gold),var(--cinnabar));}
+.db-row .origin{font-family:var(--mono);font-size:.74rem;color:var(--paper-2);letter-spacing:.04em;}
+.db-row .era{font-family:var(--mono);font-size:.72rem;color:var(--gold);letter-spacing:.06em;}
+@media(max-width:880px){
+  .db-row{grid-template-columns:40px 50px 1fr 70px;gap:8px;}
+  .db-row > .meter, .db-row > .origin, .db-row > .era{display:none;}
+  .db-row.head{display:none;}
+}
+
+/* MODULE 2 — DISTRIBUTION */
+.dist-stage{margin-top:30px;background:var(--ink-2);border:1px solid var(--line);padding:30px;}
+.dist-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px;}
+@media(max-width:980px){.dist-grid{grid-template-columns:1fr;}}
+.dist-map{background:var(--ink);border:1px solid var(--line);padding:20px;}
+.dist-map svg{width:100%;height:480px;display:block;}
+.dist-side{padding:24px;background:var(--ink);border:1px solid var(--line);}
+.dist-side h5{font-family:var(--mono);font-size:.74rem;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);margin-bottom:14px;}
+.dist-side p{color:var(--paper);font-size:.96rem;line-height:1.7;margin-bottom:12px;}
+.dist-side strong{color:var(--gold);}
+.dist-pick{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px;}
+.dist-pick button{padding:6px 12px;background:var(--ink-2);border:1px solid var(--line);color:var(--paper-2);
+  font-family:'Noto Serif SC',serif;font-size:1rem;cursor:pointer;font-weight:600;transition:all .15s;}
+.dist-pick button.active,.dist-pick button:hover{border-color:var(--gold);color:var(--gold);background:rgba(212,169,86,.06);}
+.dist-stats{margin-top:18px;display:grid;grid-template-columns:1fr 1fr;gap:8px;}
+.dist-stat{padding:10px;background:var(--ink-2);border:1px solid var(--line);}
+.dist-stat .k{font-family:var(--mono);font-size:.66rem;color:var(--paper-3);letter-spacing:.1em;text-transform:uppercase;}
+.dist-stat .v{font-family:var(--display);font-size:1.2rem;color:var(--cinnabar);font-weight:600;line-height:1;margin-top:4px;}
+
+/* MODULE 3 — MIGRATION */
+.mig-stage{margin-top:30px;background:var(--ink-2);border:1px solid var(--line);padding:30px;}
+.mig-canvas{height:560px;background:radial-gradient(ellipse at center,var(--ink-3),var(--ink-2));border:1px solid var(--line);position:relative;overflow:hidden;}
+.mig-canvas svg{width:100%;height:100%;display:block;}
+.mig-controls{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px;}
+.mig-tab{padding:8px 16px;background:transparent;border:1px solid var(--line);color:var(--paper-2);
+  font-family:var(--mono);font-size:.78rem;cursor:pointer;letter-spacing:.04em;transition:all .15s;}
+.mig-tab.active,.mig-tab:hover{border-color:var(--gold);color:var(--gold);background:rgba(212,169,86,.06);}
+.mig-info{margin-top:18px;padding:18px;background:var(--ink);border-left:3px solid var(--gold);}
+.mig-info h5{font-family:var(--display);font-size:1.4rem;font-weight:500;margin-bottom:6px;}
+.mig-info .when{font-family:var(--mono);font-size:.78rem;color:var(--gold);letter-spacing:.06em;margin-bottom:10px;}
+.mig-info p{color:var(--paper);font-size:.94rem;line-height:1.7;margin-bottom:10px;}
+.mig-info .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:14px;}
+@media(max-width:600px){.mig-info .stats{grid-template-columns:1fr;}}
+.mig-stat{padding:10px;background:var(--ink-2);border:1px solid var(--line);}
+.mig-stat .k{font-family:var(--mono);font-size:.66rem;color:var(--paper-3);letter-spacing:.12em;text-transform:uppercase;}
+.mig-stat .v{font-family:var(--display);font-size:1.05rem;color:var(--gold);margin-top:3px;}
+
+/* MODULE 4 — GENEALOGY GRAPH */
+.gg-stage{margin-top:30px;background:var(--ink-2);border:1px solid var(--line);padding:30px;}
+.gg-canvas{height:600px;background:radial-gradient(ellipse at center,var(--ink-3),var(--ink-2));border:1px solid var(--line);overflow:hidden;position:relative;}
+.gg-canvas svg{width:100%;height:100%;display:block;}
+.gg-info{position:absolute;bottom:18px;left:18px;right:18px;max-width:520px;
+  padding:18px;background:rgba(22,13,8,.92);backdrop-filter:blur(10px);
+  border:1px solid var(--line-strong);display:none;}
+.gg-info.show{display:block;}
+.gg-info .ch-name{font-family:'Noto Serif SC',serif;font-size:1.6rem;font-weight:700;color:var(--gold);}
+.gg-info .name{font-family:var(--display);font-size:1.05rem;color:var(--paper-2);font-style:italic;}
+.gg-info p{color:var(--paper);font-size:.9rem;line-height:1.65;margin-top:8px;}
+.gg-info .links{margin-top:8px;font-family:var(--mono);font-size:.74rem;color:var(--paper-3);}
+
+/* MODULE 5 — TIMELINE */
+.tl-stage{margin-top:30px;background:var(--ink-2);border:1px solid var(--line);padding:30px;}
+.tl-axis{position:relative;height:80px;background:var(--ink);border:1px solid var(--line);margin-bottom:24px;}
+.tl-axis::before{content:"";position:absolute;left:0;right:0;top:50%;height:2px;background:linear-gradient(90deg,var(--gold),var(--cinnabar));transform:translateY(-50%);}
+.tl-event{position:absolute;top:50%;width:14px;height:14px;border-radius:50%;background:var(--ink);border:2px solid var(--gold);transform:translate(-50%,-50%);cursor:pointer;transition:all .2s;}
+.tl-event:hover,.tl-event.active{transform:translate(-50%,-50%) scale(1.5);background:var(--gold);box-shadow:0 0 16px var(--gold);}
+.tl-event-label{position:absolute;top:calc(50% + 14px);left:50%;transform:translateX(-50%);font-family:var(--mono);font-size:.7rem;color:var(--paper-2);white-space:nowrap;pointer-events:none;}
+.tl-event-label small{display:block;font-family:var(--display);font-style:italic;font-size:.84rem;color:var(--paper-3);text-align:center;}
+.tl-detail{display:grid;grid-template-columns:280px 1fr;gap:30px;background:var(--ink);border:1px solid var(--line);padding:24px;}
+@media(max-width:780px){.tl-detail{grid-template-columns:1fr;}}
+.tl-detail .when{font-family:var(--mono);font-size:.78rem;color:var(--gold);letter-spacing:.06em;}
+.tl-detail .title{font-family:var(--display);font-size:1.7rem;font-weight:500;margin-bottom:6px;}
+.tl-detail .body p{margin-bottom:12px;color:var(--paper);}
+.tl-detail .body strong{color:var(--gold);}
+.tl-detail h5{font-family:var(--mono);font-size:.7rem;letter-spacing:.16em;text-transform:uppercase;color:var(--cinnabar);margin:18px 0 8px;font-weight:500;}
+.tl-detail ul{margin-left:18px;color:var(--paper-2);}
+.tl-detail ul li{margin-bottom:5px;font-size:.94rem;}
+
+/* MODULE 6 — CULTURE/DIALECT */
+.cul-stage{margin-top:30px;display:grid;grid-template-columns:repeat(3,1fr);gap:14px;}
+@media(max-width:880px){.cul-stage{grid-template-columns:1fr;}}
+.cul-card{padding:24px;background:var(--ink-2);border:1px solid var(--line);border-top:3px solid;}
+.cul-card.r1{border-top-color:var(--gold);}
+.cul-card.r2{border-top-color:var(--cinnabar);}
+.cul-card.r3{border-top-color:var(--jade);}
+.cul-card.r4{border-top-color:var(--plum);}
+.cul-card.r5{border-top-color:var(--azure);}
+.cul-card .region{font-family:var(--mono);font-size:.7rem;letter-spacing:.16em;text-transform:uppercase;}
+.cul-card.r1 .region{color:var(--gold);}
+.cul-card.r2 .region{color:var(--cinnabar);}
+.cul-card.r3 .region{color:var(--jade);}
+.cul-card.r4 .region{color:var(--plum);}
+.cul-card.r5 .region{color:var(--azure);}
+.cul-card h5{font-family:var(--display);font-size:1.5rem;font-weight:500;margin:6px 0 12px;}
+.cul-card .top-surnames{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px;}
+.cul-card .ts{padding:5px 10px;background:var(--ink);border:1px solid var(--line);font-family:'Noto Serif SC',serif;font-size:1rem;font-weight:600;}
+.cul-card p{color:var(--paper-2);font-size:.92rem;line-height:1.7;margin-bottom:10px;}
+.cul-card .dialect{margin-top:14px;padding:10px 14px;background:var(--ink);border-left:2px solid;font-family:var(--mono);font-size:.78rem;color:var(--paper-2);font-style:italic;}
+.cul-card.r1 .dialect{border-left-color:var(--gold);}
+.cul-card.r2 .dialect{border-left-color:var(--cinnabar);}
+.cul-card.r3 .dialect{border-left-color:var(--jade);}
+.cul-card.r4 .dialect{border-left-color:var(--plum);}
+.cul-card.r5 .dialect{border-left-color:var(--azure);}
+
+/* MODULE 7 — COMPARISON */
+.cmp-stage{margin-top:30px;background:var(--ink-2);border:1px solid var(--line);padding:30px;}
+.cmp-pickers{display:grid;grid-template-columns:1fr auto 1fr;gap:14px;align-items:end;margin-bottom:24px;}
+@media(max-width:680px){.cmp-pickers{grid-template-columns:1fr;}}
+.cmp-pick{padding:14px 18px;background:var(--ink);border:1px solid var(--line);}
+.cmp-pick label{display:block;font-family:var(--mono);font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;color:var(--paper-3);margin-bottom:6px;}
+.cmp-pick select{width:100%;padding:8px 12px;background:var(--ink-2);border:1px solid var(--line-strong);color:var(--paper);
+  font-family:'Noto Serif SC',serif;font-size:1.1rem;font-weight:600;outline:none;cursor:pointer;}
+.cmp-vs{font-family:var(--display);font-size:1.7rem;color:var(--gold);text-align:center;font-style:italic;}
+.cmp-row{display:grid;grid-template-columns:1fr 200px 1fr;gap:14px;background:var(--ink);border:1px solid var(--line);border-bottom:none;}
+.cmp-row:last-child{border-bottom:1px solid var(--line);}
+@media(max-width:780px){.cmp-row{grid-template-columns:1fr;}}
+.cmp-cell{padding:16px 22px;}
+.cmp-cell.label{background:var(--ink-2);border-left:1px solid var(--line);border-right:1px solid var(--line);
+  font-family:var(--mono);font-size:.74rem;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);
+  display:flex;align-items:center;justify-content:center;text-align:center;}
+.cmp-cell.a, .cmp-cell.b{font-family:var(--display);font-size:1rem;line-height:1.6;color:var(--paper);}
+.cmp-cell.a .small, .cmp-cell.b .small{font-family:var(--mono);font-size:.74rem;color:var(--paper-3);margin-top:2px;}
+
+/* MODULE 8 — EXPLORATION (search) */
+.exp-stage{margin-top:30px;background:var(--ink-2);border:1px solid var(--line);padding:30px;}
+.exp-search{display:grid;grid-template-columns:1fr auto;gap:10px;margin-bottom:24px;}
+@media(max-width:600px){.exp-search{grid-template-columns:1fr;}}
+.exp-search input{padding:14px 18px;background:var(--ink);border:1px solid var(--line-strong);color:var(--paper);font-family:var(--display);font-size:1.1rem;font-style:italic;outline:none;}
+.exp-results{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px;}
+.exp-card{padding:18px;background:var(--ink);border:1px solid var(--line);cursor:pointer;transition:all .2s;border-left:3px solid var(--gold);}
+.exp-card:hover{border-color:var(--gold);background:rgba(212,169,86,.04);}
+.exp-card .ch{font-family:'Noto Serif SC',serif;font-size:2rem;color:var(--gold);font-weight:700;line-height:1;}
+.exp-card .py{font-family:var(--mono);font-size:.84rem;color:var(--paper-2);margin-top:6px;letter-spacing:.04em;}
+.exp-card .pop{font-family:var(--display);font-size:.92rem;color:var(--cinnabar);margin-top:8px;font-style:italic;}
+.exp-empty{padding:30px;text-align:center;color:var(--paper-3);font-style:italic;}
+
+/* MODULE 9 — FUTURE PROJECTION */
+.fp-stage{margin-top:30px;background:var(--ink-2);border:1px solid var(--line);padding:30px;}
+.fp-tabs{display:flex;gap:6px;margin-bottom:18px;flex-wrap:wrap;}
+.fp-tab{padding:7px 16px;background:transparent;border:1px solid var(--line);color:var(--paper-2);font-family:var(--mono);font-size:.78rem;cursor:pointer;letter-spacing:.06em;transition:all .15s;}
+.fp-tab.active,.fp-tab:hover{border-color:var(--cinnabar);color:var(--cinnabar);background:rgba(198,66,56,.06);}
+.fp-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;}
+@media(max-width:880px){.fp-grid{grid-template-columns:1fr;}}
+.fp-card{padding:24px;background:var(--ink);border:1px solid var(--line);border-top:3px solid var(--cinnabar);}
+.fp-card .when{font-family:var(--mono);font-size:.7rem;color:var(--cinnabar);letter-spacing:.16em;text-transform:uppercase;}
+.fp-card h5{font-family:var(--display);font-size:1.4rem;font-weight:500;margin:6px 0 12px;}
+.fp-card p{color:var(--paper);font-size:.94rem;line-height:1.7;margin-bottom:14px;}
+.fp-card strong{color:var(--gold);}
+.fp-card .deltas{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px;padding-top:14px;border-top:1px dashed var(--line);}
+.fp-delta{padding:10px;background:var(--ink-2);border:1px solid var(--line);}
+.fp-delta .k{font-family:'Noto Serif SC',serif;font-size:1.1rem;color:var(--paper);font-weight:600;}
+.fp-delta .v{font-family:var(--mono);font-size:.86rem;margin-top:3px;}
+.fp-delta .v.up{color:var(--jade);}
+.fp-delta .v.dn{color:var(--cinnabar);}
+
+/* STRIPS */
+.strip{padding:74px 32px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:linear-gradient(180deg,var(--ink-2),var(--ink));}
+.strip-quote{font-family:var(--display);font-size:clamp(1.7rem,3.4vw,2.6rem);font-style:italic;text-align:center;max-width:980px;margin:0 auto;line-height:1.32;letter-spacing:-.015em;}
+.strip-quote .accent{color:var(--gold);font-style:normal;}
+.strip-quote .ch{font-family:'Noto Serif SC',serif;color:var(--cinnabar);font-style:normal;}
+.strip-attr{text-align:center;font-family:var(--mono);font-size:.74rem;color:var(--paper-3);margin-top:20px;letter-spacing:.16em;text-transform:uppercase;}
+
+footer{padding:74px 32px 36px;border-top:1px solid var(--line);background:var(--ink-2);}
+.foot-grid{max-width:1320px;margin:0 auto;display:grid;grid-template-columns:2fr repeat(3,1fr);gap:32px;}
+@media(max-width:740px){.foot-grid{grid-template-columns:1fr 1fr;}}
+.foot-col h5{font-family:var(--mono);font-size:.7rem;color:var(--paper-3);letter-spacing:.16em;text-transform:uppercase;margin-bottom:14px;}
+.foot-col a{display:block;padding:5px 0;color:var(--paper-2);font-size:.86rem;transition:color .15s;}
+.foot-col a:hover{color:var(--gold);}
+.foot-bot{max-width:1320px;margin:32px auto 0;padding-top:22px;border-top:1px solid var(--line);display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;font-family:var(--mono);font-size:.74rem;color:var(--paper-3);}
+
+.disclaimer{padding:16px 22px;background:var(--ink);border-left:3px solid var(--jade);font-family:var(--mono);font-size:.78rem;color:var(--paper-2);line-height:1.65;font-style:italic;margin-top:24px;}
+.disclaimer b{color:var(--jade);font-style:normal;}
+
+.fadeup{opacity:0;transform:translateY(18px);transition:opacity .8s,transform .8s;}
+.fadeup.in{opacity:1;transform:translateY(0);}
+*::-webkit-scrollbar{width:8px;height:8px;}
+*::-webkit-scrollbar-track{background:var(--ink);}
+*::-webkit-scrollbar-thumb{background:var(--rim);border-radius:0;}
+</style>
+</head>
+<body>
+
+<div class="bg"></div>
+
+<nav class="nav">
+  <div class="nav-inner">
+    <a href="#" class="brand">
+      <div class="brand-mark">姓</div>
+      <div class="brand-text">
+        <span data-en="Surname Atlas" data-zh="中华姓氏图谱"></span>
+        <small data-en="A graph system of Chinese surnames" data-zh="中华姓氏的图谱系统"></small>
+      </div>
+    </a>
+    <div class="nav-links">
+      <a href="#database" data-en="database" data-zh="数据库"></a>
+      <a href="#distribution" data-en="distribution" data-zh="分布"></a>
+      <a href="#migration" data-en="migration" data-zh="迁徙"></a>
+      <a href="#network" data-en="network" data-zh="网络"></a>
+      <a href="#timeline" data-en="timeline" data-zh="时间线"></a>
+      <a href="#culture" data-en="culture" data-zh="文化"></a>
+      <a href="#compare" data-en="compare" data-zh="对比"></a>
+      <a href="#explore" data-en="explore" data-zh="探索"></a>
+      <a href="#future" data-en="future" data-zh="未来"></a>
+    </div>
+    <button class="lang-btn" id="lang-btn">中文</button>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero" style="padding-bottom:60px;">
+  <div class="wrap">
+    <div class="eyebrow">
+      <span data-en="A GRAPH SYSTEM OF CHINESE SURNAMES" data-zh="中华姓氏的图谱系统"></span>
+    </div>
+    <h1>
+      <span data-en="A surname is a <span class='it'>history</span> with a <span class='it'>population</span>." data-zh="一个姓，是带<span class='it'>人口</span>的<span class='it'>历史</span>。"></span>
+      <small data-en="Nine modules · 1,400 years of migration · ~6,000 surnames · One graph" data-zh="九个模块 · 1400 年迁徙 · 约 6000 姓氏 · 一张图"></small>
+    </h1>
+    <p class="lede">
+      <span data-en="China has carried surnames continuously for over <em>3,000 years</em> — longer than any other major civilization. Today ~6,000 surnames remain in use, but only ~100 cover 85% of the population. This atlas treats them as a <em>graph</em>: nodes are surnames, edges are common-ancestor relationships and clan splits, and the layout shifts as you scrub through migration waves and dynastic time." data-zh="中国连续承载姓氏已超过 <em>3000 年</em> —— 比任何其他主要文明都长。今日仍约有 6000 个姓氏在用，但仅约 100 个覆盖 85% 人口。本图谱将它们视为一张<em>图</em>：节点是姓氏，边是共同祖先与宗族分支，布局随迁徙波次与王朝时间滑动。"></span>
+    </p>
+    <div class="cta-row">
+      <a href="#database" class="btn btn-pri"><span data-en="Open the database" data-zh="打开数据库"></span> →</a>
+      <a href="#explore" class="btn btn-sec"><span data-en="Search a surname" data-zh="搜索一个姓氏"></span></a>
+    </div>
+
+    <div class="kpi-row">
+      <div class="kpi"><div class="lbl" data-en="Active surnames" data-zh="在用姓氏"></div><div class="val display">~6,000</div><div class="dt" data-en="of 25,000+ recorded historically" data-zh="历史记载共 2.5 万+ 之中"></div></div>
+      <div class="kpi"><div class="lbl" data-en="Top 100 cover" data-zh="前 100 占"></div><div class="val display">~85%</div><div class="dt" data-en="of mainland Chinese population" data-zh="大陆中国人口"></div></div>
+      <div class="kpi"><div class="lbl" data-en="Largest surname (王)" data-zh="第一大姓 (王)"></div><div class="val display">~7.4%</div><div class="dt" data-en="~104 million people" data-zh="约 1.04 亿人"></div></div>
+      <div class="kpi"><div class="lbl" data-en="Continuous use since" data-zh="连续使用始于"></div><div class="val display">~1100 BCE</div><div class="dt" data-en="Western Zhou clan-naming" data-zh="西周宗氏制度"></div></div>
+    </div>
+
+    <div class="disclaimer">
+      <b data-en="On data:" data-zh="关于数据："></b> <span data-en="Population percentages reference the 2020 PRC census and recent national surname surveys (Yuan Yida 袁义达 et al). Historical migration accounts combine documented sources with reconstruction; where evidence is mixed, this atlas marks it as such." data-zh="人口比例参考 2020 年中国人口普查与近期国家姓氏调查（袁义达等）。历史迁徙叙述结合有据资料与重构；证据不一者，本图谱予以标明。"></span>
+    </div>
+  </div>
+</section>
+
+<section class="strip">
+  <div class="wrap">
+    <p class="strip-quote">
+      <span data-en="<span class='ch'>百家姓</span> is a misnomer.<br>The real number is <span class='accent'>six thousand</span>." data-zh="<span class='ch'>百家姓</span>是个误称。<br>真实数字是<span class='accent'>六千</span>。"></span>
+    </p>
+    <p class="strip-attr" data-en="— Surname Atlas · Premise" data-zh="— 中华姓氏图谱 · 前提"></p>
+  </div>
+</section>
+
+<!-- MODULE 1 — DATABASE -->
+<section id="database">
+  <div class="wrap">
+    <div class="section-head">
+      <h4>Module 01 · <span data-en="Surname Database" data-zh="姓氏数据库"></span></h4>
+      <h2><span data-en="The top 30, ranked." data-zh="前三十大姓，排序。"></span></h2>
+      <p class="lede"><span data-en="The 30 most populous Chinese surnames cover roughly <em>~52% of the mainland population</em>. Each row records the character, pinyin, share of population, dominant origin pathway, and earliest reliable record. Click a row to inspect." data-zh="中国大陆人口最多的 30 个姓氏覆盖约 <em>52% 人口</em>。每一行记录字符、拼音、人口占比、主要起源路径与最早可靠记载。点击行可查看详情。"></span></p>
+    </div>
+
+    <div class="db-stage">
+      <div class="db-controls">
+        <input type="text" id="db-search" class="db-search" placeholder="Search by character, pinyin, or English name..." data-en-placeholder="Search by character, pinyin, or English name..." data-zh-placeholder="按字符、拼音或英文搜索...">
+        <select id="db-sort" class="db-sort">
+          <option value="rank" data-en="Sort: by rank" data-zh="排序：按排名"></option>
+          <option value="alpha" data-en="Sort: alphabetical" data-zh="排序：按拼音"></option>
+          <option value="origin" data-en="Sort: by origin pathway" data-zh="排序：按起源路径"></option>
+        </select>
+      </div>
+      <div class="db-table" id="db-table"></div>
+    </div>
+  </div>
+</section>
+
+<!-- MODULE 2 — DISTRIBUTION -->
+<section id="distribution" style="background:linear-gradient(180deg,var(--ink),var(--ink-2),var(--ink));">
+  <div class="wrap">
+    <div class="section-head">
+      <h4>Module 02 · <span data-en="Population Distribution" data-zh="人口分布"></span></h4>
+      <h2><span data-en="Where each surname lives." data-zh="每个姓氏，居于何处。"></span></h2>
+      <p class="lede"><span data-en="Pick a surname. The map weights each province by relative concentration. Hover or tap any province to read its share. The historical → modern toggle shows 1100 years of redistribution." data-zh="选择一个姓氏。地图以相对集中度对各省加权。悬停或点击任意省份查看占比。历史→现代切换显示 1100 年的再分布。"></span></p>
+    </div>
+
+    <div class="dist-stage">
+      <div class="dist-grid">
+        <div class="dist-map">
+          <svg id="dist-svg" viewBox="0 0 600 480" preserveAspectRatio="xMidYMid meet"></svg>
+        </div>
+        <div class="dist-side">
+          <h5 data-en="PICK A SURNAME" data-zh="选择一个姓氏"></h5>
+          <div class="dist-pick" id="dist-pick"></div>
+          <p id="dist-narr"></p>
+          <div class="dist-stats" id="dist-stats"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MODULE 3 — MIGRATION -->
+<section id="migration">
+  <div class="wrap">
+    <div class="section-head">
+      <h4>Module 03 · <span data-en="Migration Flow System" data-zh="迁徙流系统"></span></h4>
+      <h2><span data-en="Five waves, two thousand years." data-zh="五次浪潮，两千年。"></span></h2>
+      <p class="lede"><span data-en="The shape of modern Chinese surnames is mostly explained by five great migration waves: the Han bureaucratic diffusion, the An Lushan southern crossing, the Northern Song collapse, the Hongwu repopulation campaigns, and the Manchu sinicization. Each tab below highlights one wave on the map." data-zh="现代中华姓氏的形态主要由五次大迁徙塑造：汉代官制扩散、安史南渡、北宋覆灭、洪武移民、满洲汉化。下方每个标签在图上突出一次浪潮。"></span></p>
+    </div>
+
+    <div class="mig-stage">
+      <div class="mig-controls" id="mig-controls"></div>
+      <div class="mig-canvas">
+        <svg id="mig-svg" viewBox="0 0 1200 560" preserveAspectRatio="xMidYMid meet"></svg>
+      </div>
+      <div class="mig-info" id="mig-info"></div>
+    </div>
+  </div>
+</section>
+
+<section class="strip">
+  <div class="wrap">
+    <p class="strip-quote">
+      <span data-en="A war moves an <span class='accent'>army</span> for a season.<br>It moves a <span class='accent'>surname</span> for a thousand years." data-zh="一场战争挪动一支<span class='accent'>军队</span>一季。<br>它挪动一个<span class='accent'>姓氏</span>一千年。"></span>
+    </p>
+    <p class="strip-attr" data-en="— Surname Atlas · Postulate" data-zh="— 中华姓氏图谱 · 公设"></p>
+  </div>
+</section>
+
+<!-- MODULE 4 — GENEALOGY GRAPH -->
+<section id="network">
+  <div class="wrap">
+    <div class="section-head">
+      <h4>Module 04 · <span data-en="Surname Network" data-zh="姓氏网络"></span></h4>
+      <h2><span data-en="Surnames are not islands." data-zh="姓氏并非孤岛。"></span></h2>
+      <p class="lede"><span data-en="The eight ancient mother-clans (上古八姓) — 姬, 姜, 嬴, 妘, 姚, 姒, 妊, 妫 — gave rise to most of the surnames in use today. The graph below shows ~30 surnames clustered around their ancestral mother-clan. Click any node for detail." data-zh="上古八姓（姬、姜、嬴、妘、姚、姒、妊、妫）是今日多数姓氏之源。下方图谱显示约 30 个姓氏环绕其祖先母姓聚集。点击任意节点查看详情。"></span></p>
+    </div>
+
+    <div class="gg-stage">
+      <div class="gg-canvas">
+        <svg id="gg-svg" viewBox="0 0 1200 600" preserveAspectRatio="xMidYMid meet"></svg>
+        <div class="gg-info" id="gg-info"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MODULE 5 — TIMELINE -->
+<section id="timeline" style="background:linear-gradient(180deg,var(--ink),var(--ink-2),var(--ink));">
+  <div class="wrap">
+    <div class="section-head">
+      <h4>Module 05 · <span data-en="Historical Timeline" data-zh="历史时间线"></span></h4>
+      <h2><span data-en="Eight events that reshaped the surname pool." data-zh="重塑姓氏池的八个事件。"></span></h2>
+      <p class="lede"><span data-en="Surnames are downstream of politics. Wars, dynastic transitions, ethnic-policy shifts, and population catastrophes all leave traces in who carries which name today." data-zh="姓氏是政治的下游。战争、王朝更替、民族政策转向、人口灾难，都在今日「谁承何姓」中留下痕迹。"></span></p>
+    </div>
+
+    <div class="tl-stage">
+      <div class="tl-axis" id="tl-axis"></div>
+      <div class="tl-detail" id="tl-detail"></div>
+    </div>
+  </div>
+</section>
+
+<!-- MODULE 6 — CULTURE -->
+<section id="culture">
+  <div class="wrap">
+    <div class="section-head">
+      <h4>Module 06 · <span data-en="Regional Culture Layer" data-zh="区域文化层"></span></h4>
+      <h2><span data-en="Surnames bend toward dialect." data-zh="姓氏向方言倾斜。"></span></h2>
+      <p class="lede"><span data-en="Top surnames vary by region — and the variation correlates with dialect families, migration timing, and minority sinicization. Five macro-regions display distinct top-surname profiles, alongside their dominant dialect group and characteristic naming customs." data-zh="头部姓氏因地区而异 —— 这种变化与方言家族、迁徙时序、少数民族汉化相关。五大宏观区域呈现明显不同的姓氏画像，附其主导方言群与命名习俗。"></span></p>
+    </div>
+
+    <div class="cul-stage" id="cul-stage"></div>
+  </div>
+</section>
+
+<!-- MODULE 7 — COMPARE -->
+<section id="compare" style="background:linear-gradient(180deg,var(--ink),var(--ink-2),var(--ink));">
+  <div class="wrap">
+    <div class="section-head">
+      <h4>Module 07 · <span data-en="Comparison Engine" data-zh="对比引擎"></span></h4>
+      <h2><span data-en="Two surnames, side by side." data-zh="两个姓氏，并排呈现。"></span></h2>
+      <p class="lede"><span data-en="Pick any two surnames. The engine surfaces their differences across origin, era, modern population, regional concentration, and the most-related sister surnames." data-zh="任选两个姓氏。引擎将其在起源、年代、当代人口、区域集中、最相关姊妹姓氏诸维度上的差异并列呈现。"></span></p>
+    </div>
+
+    <div class="cmp-stage">
+      <div class="cmp-pickers">
+        <div class="cmp-pick">
+          <label data-en="Surname A" data-zh="姓氏 A"></label>
+          <select id="cmp-a"></select>
+        </div>
+        <div class="cmp-vs" data-en="vs" data-zh="对"></div>
+        <div class="cmp-pick">
+          <label data-en="Surname B" data-zh="姓氏 B"></label>
+          <select id="cmp-b"></select>
+        </div>
+      </div>
+      <div id="cmp-table"></div>
+    </div>
+  </div>
+</section>
+
+<!-- MODULE 8 — EXPLORE -->
+<section id="explore">
+  <div class="wrap">
+    <div class="section-head">
+      <h4>Module 08 · <span data-en="Exploration Mode" data-zh="探索模式"></span></h4>
+      <h2><span data-en="Free-form search across the graph." data-zh="跨整个图谱的自由搜索。"></span></h2>
+      <p class="lede"><span data-en="Type a surname, a region, or a historical period. The exploration mode returns matching surnames as cards — character, pinyin, population share. Useful for browsing siblings of your own surname." data-zh="输入一个姓氏、一个地区或一个历史时期。探索模式返回匹配姓氏卡片 —— 字符、拼音、人口占比。便于浏览自己姓氏的姊妹。"></span></p>
+    </div>
+
+    <div class="exp-stage">
+      <div class="exp-search">
+        <input type="text" id="exp-input" placeholder="Try '王', 'wang', 'Jiangsu', 'Tang dynasty'..." data-en-placeholder="Try '王', 'wang', 'Jiangsu', 'Tang dynasty'..." data-zh-placeholder="试试 '王'、'wang'、'江苏'、'唐代'...">
+        <button class="btn btn-pri" id="exp-btn"><span data-en="Search" data-zh="搜索"></span></button>
+      </div>
+      <div class="exp-results" id="exp-results"></div>
+    </div>
+  </div>
+</section>
+
+<!-- MODULE 9 — FUTURE PROJECTION -->
+<section id="future" style="background:linear-gradient(180deg,var(--ink),var(--ink-2),var(--ink));">
+  <div class="wrap">
+    <div class="section-head">
+      <h4>Module 09 · <span data-en="Future Projection" data-zh="未来投射"></span></h4>
+      <h2><span data-en="What surnames will dominate 2100?" data-zh="到 2100 年，哪些姓氏将占主导？"></span></h2>
+      <p class="lede"><span data-en="Demographic decline accelerates concentration: shrinking populations don't lose surnames evenly. Combined with internal migration toward coastal megacities and the Mandarin-favoring effect of modern administration, the surname distribution of 2100 will be both <em>more concentrated</em> and <em>more coastal</em> than today's. Two scenarios projected below." data-zh="人口萎缩加速集中：人口缩减并不均匀地遗失姓氏。叠加沿海大都市内部迁徙与现代行政对普通话姓氏的偏好，2100 年的姓氏分布将比今日<em>更集中</em>、<em>更沿海</em>。下方投射两种情境。"></span></p>
+    </div>
+
+    <div class="fp-stage">
+      <div class="fp-tabs" id="fp-tabs"></div>
+      <div class="fp-grid" id="fp-grid"></div>
+    </div>
+  </div>
+</section>
+
+<section class="strip">
+  <div class="wrap">
+    <p class="strip-quote">
+      <span data-en="Every <span class='ch'>姓</span> is a small <span class='accent'>archive</span>.<br>Open it and a thousand years <span class='accent'>spill out</span>." data-zh="每一个<span class='ch'>姓</span>，都是一座小<span class='accent'>档案</span>。<br>打开它，一千年<span class='accent'>倾泻而出</span>。"></span>
+    </p>
+    <p class="strip-attr" data-en="— Surname Atlas · Coda" data-zh="— 中华姓氏图谱 · 尾声"></p>
+  </div>
+</section>
+
+<footer>
+  <div class="foot-grid">
+    <div class="foot-col">
+      <div class="brand" style="margin-bottom:18px;">
+        <div class="brand-mark">姓</div>
+        <div class="brand-text">
+          <span data-en="Surname Atlas" data-zh="中华姓氏图谱"></span>
+          <small data-en="A graph system" data-zh="图谱系统"></small>
+        </div>
+      </div>
+      <p style="color:var(--paper-2);font-size:.92rem;max-width:340px;line-height:1.7;font-style:italic;" data-en="A data-driven graph of Chinese surnames. The bigger sibling of <a href='https://ge.psyverse.fun'>Ge Clan Atlas</a>. Part of the Psyverse portfolio." data-zh="数据驱动的中华姓氏图谱。<a href='https://ge.psyverse.fun'>戈氏图谱</a>的更大姊妹站。Psyverse 矩阵的一员。"></p>
+    </div>
+    <div class="foot-col">
+      <h5 data-en="Modules" data-zh="模块"></h5>
+      <a href="#database" data-en="Database" data-zh="数据库"></a>
+      <a href="#distribution" data-en="Distribution" data-zh="分布"></a>
+      <a href="#migration" data-en="Migration" data-zh="迁徙"></a>
+      <a href="#network" data-en="Network" data-zh="网络"></a>
+      <a href="#timeline" data-en="Timeline" data-zh="时间线"></a>
+      <a href="#culture" data-en="Culture" data-zh="文化"></a>
+    </div>
+    <div class="foot-col">
+      <h5 data-en="Sister Sites" data-zh="姊妹站点"></h5>
+      <a href="https://ge.psyverse.fun" data-en="Ge Clan Atlas" data-zh="戈氏图谱"></a>
+      <a href="https://time.psyverse.fun" data-en="Time Machine" data-zh="时间机器"></a>
+      <a href="https://meaning.psyverse.fun" data-en="Meaning Engine" data-zh="意义引擎"></a>
+      <a href="https://reality.psyverse.fun" data-en="Reality Explorer" data-zh="现实解析器"></a>
+    </div>
+    <div class="foot-col">
+      <h5 data-en="Network" data-zh="网络"></h5>
+      <a href="https://psyverse.fun">Psyverse</a>
+      <a href="https://github.com/gewenbo888/surname-atlas">GitHub</a>
+      <a href="mailto:gewenbo84@gmail.com">Contact</a>
+    </div>
+  </div>
+  <div class="foot-bot">
+    <span>© 2026 Psyverse · Surname Atlas · 中华姓氏图谱</span>
+    <span data-en="Built by Gewenbo (戈文波) · v1.0" data-zh="戈文波 制作 · v1.0"></span>
+  </div>
+</footer>
+
+<script>
+/* ════════════════════════ DATA ════════════════════════ */
+
+const SURNAMES = [
+  // [rank, char, pinyin, name_en, pop_pct, origin_path, era_first_record, mother_clan, top_provinces]
+  { r:1,  ch:'王', py:'Wáng',   en:'Wang',  pop:7.4, ori:'royal', era:{en:'~1100 BCE',zh:'约前 1100'}, mother:'姬',
+    desc:{en:'From Zhou royalty (姬 mother-clan) — descendants of multiple "wang" (king) lineages adopted the title as surname after their kingdoms fell. Most populous surname in mainland China.', zh:'源于姬姓周王室 —— 多个"王"号世系（王子、王孙）在其封国灭亡后以王为氏。中国大陆第一大姓。'},
+    prov:['Henan','Shandong','Hebei','Sichuan','Anhui'] },
+  { r:2,  ch:'李', py:'Lǐ',     en:'Li',    pop:7.2, ori:'royal', era:{en:'~600 BCE',zh:'约前 600'}, mother:'嬴',
+    desc:{en:'From the Lao Tze (老子) lineage; dramatically expanded under the Tang dynasty when the Li imperial family ruled and granted the surname to many vassals.', zh:'源自老子（李耳）世系；唐代李姓为皇族、广赐姓氏，人数大涨。'},
+    prov:['Henan','Sichuan','Shandong','Hubei','Guangdong'] },
+  { r:3,  ch:'张', py:'Zhāng',  en:'Zhang', pop:6.8, ori:'profession', era:{en:'~1100 BCE',zh:'约前 1100'}, mother:'姬',
+    desc:{en:'From the Zhang Hui (张挥) clan — credited as the inventor of the bow. The character 张 means "to draw a bow." Now the third-largest surname.', zh:'源自张挥族 —— 传为弓箭发明者。「张」字本义即「张弓」。现为第三大姓。'},
+    prov:['Henan','Shandong','Hebei','Sichuan','Liaoning'] },
+  { r:4,  ch:'刘', py:'Liú',    en:'Liu',   pop:5.4, ori:'royal', era:{en:'~2000 BCE',zh:'约前 2000'}, mother:'祁',
+    desc:{en:'Han dynasty imperial surname (Liu Bang founded the Han). Massive expansion during 400 years of Han rule. Concentrated in north-central China.', zh:'汉朝皇姓（刘邦立汉）。汉代 400 年统治期间大规模扩张。集中于华北中部。'},
+    prov:['Henan','Shandong','Sichuan','Hebei','Hunan'] },
+  { r:5,  ch:'陈', py:'Chén',   en:'Chen',  pop:5.3, ori:'place', era:{en:'~1046 BCE',zh:'约前 1046'}, mother:'妫',
+    desc:{en:'From the State of Chen, founded by descendants of the legendary Emperor Shun. Largest surname in southern China; especially dominant in Fujian, Guangdong, Taiwan.', zh:'源自陈国（妫姓，舜帝后裔所封）。华南最大姓氏；尤其在福建、广东、台湾占主导。'},
+    prov:['Guangdong','Fujian','Taiwan','Zhejiang','Hubei'] },
+  { r:6,  ch:'杨', py:'Yáng',   en:'Yang',  pop:3.1, ori:'place', era:{en:'~770 BCE',zh:'约前 770'}, mother:'姬',
+    desc:{en:'From the State of Yang (Spring & Autumn period). Prominent under the Sui dynasty; major southwest Chinese branch.', zh:'源自春秋杨国。隋代显赫；西南中国为主要支系所在。'},
+    prov:['Sichuan','Henan','Yunnan','Hunan','Guizhou'] },
+  { r:7,  ch:'黄', py:'Huáng',  en:'Huang', pop:2.5, ori:'place', era:{en:'~648 BCE',zh:'约前 648'}, mother:'嬴',
+    desc:{en:'From the State of Huang (modern Henan). Largely southern; major surname of Cantonese, Fujianese, and overseas Chinese diaspora.', zh:'源自黄国（今河南）。主要分布于南方；广东、福建及海外华人重要姓氏。'},
+    prov:['Guangdong','Fujian','Guangxi','Hunan','Sichuan'] },
+  { r:8,  ch:'赵', py:'Zhào',   en:'Zhao',  pop:2.3, ori:'royal', era:{en:'~770 BCE',zh:'约前 770'}, mother:'嬴',
+    desc:{en:'From the State of Zhao (Warring States period); imperial surname of the Song dynasty. Listed first in the Hundred Family Surnames as homage to Song founder.', zh:'源自战国赵国；宋代皇姓。《百家姓》以赵居首，是对宋朝开国者的致敬。'},
+    prov:['Hebei','Henan','Shandong','Shaanxi','Sichuan'] },
+  { r:9,  ch:'吴', py:'Wú',     en:'Wu',    pop:2.1, ori:'place', era:{en:'~1100 BCE',zh:'约前 1100'}, mother:'姬',
+    desc:{en:'From the State of Wu (Yangtze delta), founded by Tai Bo (Zhou royal family branch). Strongly concentrated in Jiangsu, Zhejiang, Anhui.', zh:'源自吴国（长江三角洲），太伯（周王室分支）所建。集中于江苏、浙江、安徽。'},
+    prov:['Jiangsu','Zhejiang','Anhui','Jiangxi','Hunan'] },
+  { r:10, ch:'周', py:'Zhōu',   en:'Zhou',  pop:2.0, ori:'royal', era:{en:'~1100 BCE',zh:'约前 1100'}, mother:'姬',
+    desc:{en:'Direct descendants of the Zhou royal house (姬 clan). Many other surnames branched from this same lineage.', zh:'周王室（姬姓）直系后裔。许多其他姓氏均从同一世系分支。'},
+    prov:['Hunan','Jiangsu','Sichuan','Hubei','Anhui'] },
+  { r:11, ch:'徐', py:'Xú',     en:'Xu',    pop:1.7, ori:'place', era:{en:'~1100 BCE',zh:'约前 1100'}, mother:'嬴',
+    desc:{en:'From the State of Xu (Huai River region). One of the earliest non-Zhou surnames; distinctive eastern-coastal concentration.', zh:'源自徐国（淮河流域）。最早的非姬姓姓氏之一；东部沿海明显集中。'},
+    prov:['Jiangsu','Zhejiang','Anhui','Shandong','Hubei'] },
+  { r:12, ch:'孙', py:'Sūn',    en:'Sun',   pop:1.5, ori:'official', era:{en:'~700 BCE',zh:'约前 700'}, mother:'姬',
+    desc:{en:'From multiple sources: Zhou descendants, Spring & Autumn officials, and the Cao-Wei imperial Sun lineage. Sun Yat-sen (孫中山) lineage.', zh:'多源：周代后裔、春秋官员、曹魏孙氏皇族。孙中山即此姓。'},
+    prov:['Shandong','Henan','Heilongjiang','Liaoning','Jiangsu'] },
+  { r:13, ch:'胡', py:'Hú',     en:'Hu',    pop:1.4, ori:'place', era:{en:'~879 BCE',zh:'约前 879'}, mother:'妫',
+    desc:{en:'From the State of Hu (Henan), descended from Emperor Shun via the Chen lineage. Notable Hu Jintao branch.', zh:'源自胡国（河南），由舜帝经陈氏世系而来。胡锦涛支系著名。'},
+    prov:['Hubei','Anhui','Jiangsu','Hunan','Sichuan'] },
+  { r:14, ch:'朱', py:'Zhū',    en:'Zhu',   pop:1.3, ori:'place', era:{en:'~770 BCE',zh:'约前 770'}, mother:'曹',
+    desc:{en:'Imperial surname of the Ming dynasty; expanded dramatically during 276 years of Ming rule (1368-1644).', zh:'明朝皇姓；明代 276 年统治（1368-1644）期间大规模扩张。'},
+    prov:['Jiangsu','Anhui','Henan','Shandong','Zhejiang'] },
+  { r:15, ch:'高', py:'Gāo',    en:'Gao',   pop:1.2, ori:'official', era:{en:'~700 BCE',zh:'约前 700'}, mother:'姜',
+    desc:{en:'From Qi state nobility (姜 mother-clan), branch of Gao Xi (高傒). Strong northern concentration.', zh:'源自齐国贵族（姜姓），高傒支。北方集中明显。'},
+    prov:['Shandong','Hebei','Henan','Liaoning','Jiangsu'] },
+  { r:16, ch:'林', py:'Lín',    en:'Lin',   pop:1.2, ori:'royal', era:{en:'~1046 BCE',zh:'约前 1046'}, mother:'子',
+    desc:{en:'Descendants of Bi Gan (比干), Shang dynasty minister. Dominant in Fujian and overseas Hokkien diaspora; the most common surname in Singapore among ethnic Chinese.', zh:'商代比干后裔。福建及海外闽南人中占主导；新加坡华人中第一大姓。'},
+    prov:['Fujian','Guangdong','Taiwan','Zhejiang','Singapore (diaspora)'] },
+  { r:17, ch:'何', py:'Hé',     en:'He',    pop:1.1, ori:'phonetic', era:{en:'~221 BCE',zh:'约前 221'}, mother:'姬',
+    desc:{en:'A phonetic transformation of 韩 (Han) by Han-state refugees fleeing Qin unification (221 BCE) — the same character "Han" was unsafe to bear, so they shifted to its near-homophone 何.', zh:'韩国遗民为避秦灭韩之祸，将「韩」改为同音「何」 —— 同字不安，故转近音。'},
+    prov:['Sichuan','Guangdong','Hunan','Anhui','Henan'] },
+  { r:18, ch:'郭', py:'Guō',    en:'Guo',   pop:1.1, ori:'place', era:{en:'~770 BCE',zh:'约前 770'}, mother:'姬',
+    desc:{en:'From the State of Guo (西虢, founded by King Wen of Zhou\'s brother). Classic northern surname.', zh:'源自虢国（周文王弟所封）。典型北方姓氏。'},
+    prov:['Henan','Shandong','Hebei','Shanxi','Liaoning'] },
+  { r:19, ch:'马', py:'Mǎ',     en:'Ma',    pop:1.1, ori:'official', era:{en:'~280 BCE',zh:'约前 280'}, mother:'嬴',
+    desc:{en:'From Zhao state general Zhao She (赵奢, titled Lord Mafu 马服君). Important branch of the Hui Muslim community adopted 马 from Mohammad transliteration.', zh:'源自赵国名将赵奢（封号马服君）。回族重要支系自「穆罕默德」音译为马。'},
+    prov:['Henan','Hebei','Gansu','Ningxia','Yunnan'] },
+  { r:20, ch:'罗', py:'Luó',    en:'Luo',   pop:0.9, ori:'place', era:{en:'~770 BCE',zh:'约前 770'}, mother:'妘',
+    desc:{en:'From the State of Luo (modern Hubei). Strongly concentrated in southern China — Hunan, Sichuan, Guangdong.', zh:'源自罗国（今湖北）。集中分布于华南 —— 湖南、四川、广东。'},
+    prov:['Hunan','Sichuan','Guangdong','Jiangxi','Hubei'] },
+  { r:21, ch:'梁', py:'Liáng',  en:'Liang', pop:0.85, ori:'place', era:{en:'~700 BCE',zh:'约前 700'}, mother:'嬴',
+    desc:{en:'From the State of Liang (Spring & Autumn). Notable Cantonese surname.', zh:'源自春秋梁国。粤地著姓。'},
+    prov:['Guangdong','Guangxi','Sichuan','Hunan','Hebei'] },
+  { r:22, ch:'宋', py:'Sòng',   en:'Song',  pop:0.81, ori:'place', era:{en:'~1046 BCE',zh:'约前 1046'}, mother:'子',
+    desc:{en:'From the State of Song (founded by Shang dynasty descendants after Zhou conquest). Long lineage with deep records.', zh:'源自宋国（周克商后封商王后裔所建）。世系悠久，记载丰富。'},
+    prov:['Shandong','Henan','Sichuan','Anhui','Hebei'] },
+  { r:23, ch:'郑', py:'Zhèng',  en:'Zheng', pop:0.78, ori:'place', era:{en:'~806 BCE',zh:'约前 806'}, mother:'姬',
+    desc:{en:'From the State of Zheng (founded by Zhou royal kin). Famous Zheng He (郑和) was a Hui Muslim by sinicization.', zh:'源自郑国（周王室分封）。著名郑和为回族汉化所姓。'},
+    prov:['Fujian','Henan','Zhejiang','Guangdong','Taiwan'] },
+  { r:24, ch:'谢', py:'Xiè',    en:'Xie',   pop:0.72, ori:'place', era:{en:'~770 BCE',zh:'约前 770'}, mother:'姜',
+    desc:{en:'From the State of Xie (Henan). Tang and Song dynasty literati produced famous Xies.', zh:'源自谢国（河南）。唐宋文人多名谢氏。'},
+    prov:['Hunan','Guangdong','Jiangxi','Fujian','Sichuan'] },
+  { r:25, ch:'韩', py:'Hán',    en:'Han',   pop:0.68, ori:'royal', era:{en:'~770 BCE',zh:'约前 770'}, mother:'姬',
+    desc:{en:'From the State of Han (one of the three successor states of Jin). The Han state was conquered by Qin in 230 BCE; many Han people adopted other surnames including 何 (see #17).', zh:'源自韩国（晋三分之一）。前 230 年韩为秦灭，许多韩人改姓，包括「何」（见 #17）。'},
+    prov:['Henan','Hebei','Shaanxi','Shanxi','Liaoning'] },
+  { r:26, ch:'唐', py:'Táng',   en:'Tang',  pop:0.66, ori:'place', era:{en:'~1100 BCE',zh:'约前 1100'}, mother:'祁',
+    desc:{en:'From multiple Tang states. Note: not connected to the Tang dynasty (whose imperial family was Li 李, not Tang 唐).', zh:'源自多个唐国。注意：与唐朝（皇姓李而非唐）无谱系关联。'},
+    prov:['Hunan','Sichuan','Guizhou','Guangxi','Anhui'] },
+  { r:27, ch:'冯', py:'Féng',   en:'Feng',  pop:0.64, ori:'place', era:{en:'~770 BCE',zh:'约前 770'}, mother:'姬',
+    desc:{en:'From a Spring & Autumn statelet under Zheng. Migrated south during Tang and Song.', zh:'源自春秋郑国之冯邑。唐宋时期南迁。'},
+    prov:['Guangdong','Henan','Hebei','Shandong','Sichuan'] },
+  { r:28, ch:'于', py:'Yú',     en:'Yu',    pop:0.62, ori:'place', era:{en:'~1100 BCE',zh:'约前 1100'}, mother:'姬',
+    desc:{en:'From the State of Yu (founded by Zhou king\'s second son). Predominantly northern surname.', zh:'源自邘国（周王次子所封）。主要为北方姓氏。'},
+    prov:['Shandong','Liaoning','Henan','Heilongjiang','Hebei'] },
+  { r:29, ch:'董', py:'Dǒng',   en:'Dong',  pop:0.61, ori:'official', era:{en:'~700 BCE',zh:'约前 700'}, mother:'己',
+    desc:{en:'From the official title 董 (a court historian / dragon-keeper position). Multiple ancestral pathways converge.', zh:'源自官职「董」（史官 / 豢龙之职）。多源汇合。'},
+    prov:['Hebei','Shandong','Henan','Liaoning','Sichuan'] },
+  { r:30, ch:'萧', py:'Xiāo',   en:'Xiao',  pop:0.59, ori:'place', era:{en:'~770 BCE',zh:'约前 770'}, mother:'子',
+    desc:{en:'From a Song-state subsidiary fief. Imperial surname of the Liang and Qi dynasties (Northern + Southern dynasties period).', zh:'源自宋国之萧附庸。南北朝时期梁、齐皇姓。'},
+    prov:['Hunan','Sichuan','Jiangxi','Hubei','Anhui'] },
+];
+
+const ORIGIN_LABELS = {
+  royal:    { en:'Royal lineage',     zh:'王室世系' },
+  place:    { en:'Place / state name', zh:'地名 / 国名' },
+  official: { en:'Official title',     zh:'官职' },
+  profession:{en:'Profession',         zh:'职业'},
+  phonetic: { en:'Phonetic shift',     zh:'音转' },
+};
+
+const PROVINCES = [
+  // Approximate centroids on a 600x480 viewBox of mainland China
+  { id:'BJ', x:425, y:165, name:{en:'Beijing',zh:'北京'} },
+  { id:'TJ', x:435, y:175, name:{en:'Tianjin',zh:'天津'} },
+  { id:'HE', x:415, y:175, name:{en:'Hebei',zh:'河北'} },
+  { id:'SX', x:380, y:200, name:{en:'Shanxi',zh:'山西'} },
+  { id:'IM', x:350, y:130, name:{en:'Inner Mongolia',zh:'内蒙古'} },
+  { id:'LN', x:475, y:140, name:{en:'Liaoning',zh:'辽宁'} },
+  { id:'JL', x:495, y:115, name:{en:'Jilin',zh:'吉林'} },
+  { id:'HL', x:510, y:75,  name:{en:'Heilongjiang',zh:'黑龙江'} },
+  { id:'SD', x:430, y:225, name:{en:'Shandong',zh:'山东'} },
+  { id:'JS', x:460, y:265, name:{en:'Jiangsu',zh:'江苏'} },
+  { id:'SH', x:480, y:285, name:{en:'Shanghai',zh:'上海'} },
+  { id:'ZJ', x:475, y:310, name:{en:'Zhejiang',zh:'浙江'} },
+  { id:'AH', x:430, y:280, name:{en:'Anhui',zh:'安徽'} },
+  { id:'FJ', x:455, y:355, name:{en:'Fujian',zh:'福建'} },
+  { id:'JX', x:410, y:330, name:{en:'Jiangxi',zh:'江西'} },
+  { id:'HN_n', x:380, y:230, name:{en:'Henan',zh:'河南'} },
+  { id:'HB', x:370, y:280, name:{en:'Hubei',zh:'湖北'} },
+  { id:'HN_s', x:370, y:335, name:{en:'Hunan',zh:'湖南'} },
+  { id:'GD', x:395, y:395, name:{en:'Guangdong',zh:'广东'} },
+  { id:'GX', x:340, y:390, name:{en:'Guangxi',zh:'广西'} },
+  { id:'HI', x:365, y:435, name:{en:'Hainan',zh:'海南'} },
+  { id:'TW', x:495, y:380, name:{en:'Taiwan',zh:'台湾'} },
+  { id:'CQ', x:325, y:280, name:{en:'Chongqing',zh:'重庆'} },
+  { id:'SC', x:280, y:280, name:{en:'Sichuan',zh:'四川'} },
+  { id:'GZ', x:300, y:340, name:{en:'Guizhou',zh:'贵州'} },
+  { id:'YN', x:240, y:360, name:{en:'Yunnan',zh:'云南'} },
+  { id:'SN', x:330, y:225, name:{en:'Shaanxi',zh:'陕西'} },
+  { id:'GS', x:255, y:200, name:{en:'Gansu',zh:'甘肃'} },
+  { id:'NX', x:295, y:200, name:{en:'Ningxia',zh:'宁夏'} },
+  { id:'QH', x:200, y:225, name:{en:'Qinghai',zh:'青海'} },
+  { id:'XJ', x:130, y:160, name:{en:'Xinjiang',zh:'新疆'} },
+  { id:'XZ', x:150, y:280, name:{en:'Tibet',zh:'西藏'} },
+];
+
+// Province -> top surname concentrations (used by distribution map heat)
+const SURNAME_PROV = {
+  '王': ['HE','SD','HN_n','SC','LN'],
+  '李': ['HN_n','SC','SD','HB','GD'],
+  '张': ['HN_n','SD','HE','SC','LN'],
+  '刘': ['HN_n','SD','SC','HE','HN_s'],
+  '陈': ['GD','FJ','TW','ZJ','HB'],
+  '杨': ['SC','HN_n','YN','HN_s','GZ'],
+  '黄': ['GD','FJ','GX','HN_s','SC'],
+  '赵': ['HE','HN_n','SD','SN','SC'],
+  '吴': ['JS','ZJ','AH','JX','HN_s'],
+  '周': ['HN_s','JS','SC','HB','AH'],
+  '徐': ['JS','ZJ','AH','SD','HB'],
+  '孙': ['SD','HN_n','HL','LN','JS'],
+  '胡': ['HB','AH','JS','HN_s','SC'],
+  '朱': ['JS','AH','HN_n','SD','ZJ'],
+  '高': ['SD','HE','HN_n','LN','JS'],
+  '林': ['FJ','GD','TW','ZJ'],
+  '何': ['SC','GD','HN_s','AH','HN_n'],
+  '郭': ['HN_n','SD','HE','SX','LN'],
+  '马': ['HN_n','HE','GS','NX','YN'],
+  '罗': ['HN_s','SC','GD','JX','HB'],
+  '梁': ['GD','GX','SC','HN_s','HE'],
+  '宋': ['SD','HN_n','SC','AH','HE'],
+  '郑': ['FJ','HN_n','ZJ','GD','TW'],
+  '谢': ['HN_s','GD','JX','FJ','SC'],
+  '韩': ['HN_n','HE','SN','SX','LN'],
+  '唐': ['HN_s','SC','GZ','GX','AH'],
+  '冯': ['GD','HN_n','HE','SD','SC'],
+  '于': ['SD','LN','HN_n','HL','HE'],
+  '董': ['HE','SD','HN_n','LN','SC'],
+  '萧': ['HN_s','SC','JX','HB','AH'],
+};
+
+const MIGRATIONS = [
+  { id:'han', when:{en:'Han · 200 BCE - 200 CE', zh:'汉 · 前 200 - 公元 200'},
+    name:{en:'Han Bureaucratic Diffusion', zh:'汉代官制扩散'},
+    desc:{en:'400 years of Han dynasty stability + bureaucratic mobility move surnames out of the Yellow River core. Officials and military households are posted to peripheral provinces, founding cadet branches everywhere.', zh:'汉代 400 年稳定 + 官制流动，将姓氏带出黄河核心。官员与军户被外派至边省，分支遍地开花。'},
+    arrows:[ {f:[380,230],t:[280,280],c:'gold'}, {f:[380,230],t:[430,225],c:'gold'}, {f:[380,230],t:[455,140],c:'gold'}, {f:[380,230],t:[330,225],c:'gold'} ],
+    stats:[
+      {k:{en:'Population displaced',zh:'迁移人口'},v:{en:'~5M',zh:'约 500 万'}},
+      {k:{en:'New regions reached',zh:'新到达地区'},v:{en:'8 provinces',zh:'8 省'}},
+      {k:{en:'Catalyst',zh:'触发因素'},v:{en:'Han bureaucracy',zh:'汉代官制'}}
+    ] },
+  { id:'anlushan', when:{en:'Tang · 755-763 CE', zh:'唐 · 755-763'},
+    name:{en:'An Lushan Southern Crossing', zh:'安史之乱南渡'},
+    desc:{en:'The An Lushan Rebellion devastates north China; 36 million people are displaced; the surviving northern populace migrates en masse south of the Huai River. Largest single migration in pre-modern Chinese history. Fundamentally rebalances surname concentrations toward Jiangsu/Zhejiang.', zh:'安史之乱重创华北；约 3600 万人流离失所；幸存北方人口大规模南迁至淮河以南。前现代中国史上最大单次迁徙。彻底将姓氏分布重心推向苏浙。'},
+    arrows:[ {f:[380,230],t:[460,265],c:'cinnabar'}, {f:[415,175],t:[475,310],c:'cinnabar'}, {f:[330,225],t:[430,280],c:'cinnabar'}, {f:[380,200],t:[410,330],c:'cinnabar'} ],
+    stats:[
+      {k:{en:'Population displaced',zh:'迁移人口'},v:{en:'~36M',zh:'约 3600 万'}},
+      {k:{en:'Effect',zh:'结果'},v:{en:'South > North',zh:'南方人口超北方'}},
+      {k:{en:'Catalyst',zh:'触发因素'},v:{en:'An Lushan Rebellion',zh:'安禄山叛乱'}}
+    ] },
+  { id:'songfall', when:{en:'Song · 1126-1279', zh:'宋 · 1126-1279'},
+    name:{en:'Northern Song Collapse', zh:'北宋覆灭'},
+    desc:{en:'The Jurchens take Kaifeng (1127); the Mongols complete the conquest of South Song (1279). Two waves of southern migration carry surnames further south — into Fujian, Guangdong, and Taiwan.', zh:'女真人占领开封（1127）；蒙古完成对南宋的征服（1279）。两波南迁将姓氏进一步带至福建、广东、台湾。'},
+    arrows:[ {f:[460,265],t:[455,355],c:'plum'}, {f:[410,330],t:[395,395],c:'plum'}, {f:[455,355],t:[495,380],c:'plum'} ],
+    stats:[
+      {k:{en:'Period',zh:'时期'},v:{en:'150 years',zh:'150 年'}},
+      {k:{en:'Effect',zh:'结果'},v:{en:'Lin/Chen → Fujian dominance',zh:'林陈氏在闽地占主导'}},
+      {k:{en:'Catalyst',zh:'触发因素'},v:{en:'Jurchen + Mongol conquest',zh:'金 + 蒙征服'}}
+    ] },
+  { id:'hongwu', when:{en:'Ming · 1368-1424', zh:'明 · 1368-1424'},
+    name:{en:'Hongwu Repopulation', zh:'洪武移民'},
+    desc:{en:'After centuries of war and plague depopulated north China, the Hongwu Emperor (Ming founder) systematically resettled families from over-populated Shanxi to deserted Henan, Hebei, Shandong. Many modern northern Chinese trace ancestry to this state-organized migration ("Big Pagoda Tree" 大槐树 legend).', zh:'数百年战乱与瘟疫使北方人口锐减，洪武帝（明初）系统性将山西过密人口外迁至河南、河北、山东。许多今日华北人氏追溯先祖至此次国家组织的迁徙（"大槐树"传说）。'},
+    arrows:[ {f:[380,200],t:[380,230],c:'azure'}, {f:[380,200],t:[415,175],c:'azure'}, {f:[380,200],t:[430,225],c:'azure'} ],
+    stats:[
+      {k:{en:'Households moved',zh:'迁移家庭'},v:{en:'~880,000',zh:'约 88 万户'}},
+      {k:{en:'Origin',zh:'起源地'},v:{en:'Shanxi (Hongtong)',zh:'山西洪洞'}},
+      {k:{en:'Catalyst',zh:'触发因素'},v:{en:'Ming state policy',zh:'明国家政策'}}
+    ] },
+  { id:'manchu', when:{en:'Qing · 1644-1911', zh:'清 · 1644-1911'},
+    name:{en:'Manchu Sinicization', zh:'满洲汉化'},
+    desc:{en:'Manchu Bannermen, after centuries of rule over Han China, sinicize their multi-syllable clan names into single-character Han surnames during the late Qing and early Republican period. Adds a distinct northeastern branch layer to many surnames (e.g. 戈, 关, 富).', zh:'满洲八旗在统治汉地数百年后，于清末民初将多音节氏族名汉化为单字汉姓。为许多姓氏增添独立的东北分支层（如戈、关、富）。'},
+    arrows:[ {f:[475,140],t:[455,140],c:'jade'}, {f:[510,75],t:[495,115],c:'jade'}, {f:[455,140],t:[425,165],c:'jade'} ],
+    stats:[
+      {k:{en:'Clans sinicized',zh:'汉化氏族'},v:{en:'~600',zh:'约 600 个'}},
+      {k:{en:'Effect',zh:'结果'},v:{en:'NE branch added to many surnames',zh:'多姓氏增添东北分支'}},
+      {k:{en:'Catalyst',zh:'触发因素'},v:{en:'Republican-era reform',zh:'民国制度改革'}}
+    ] },
+];
+
+// Surname relationship network — mother clans (8) + 30 surnames
+const NETWORK_NODES = [
+  // 8 ancient mother clans
+  { id:'M-ji',  ch:'姬', x:600, y:300, type:'mother', name:{en:'Ji clan', zh:'姬姓'} },
+  { id:'M-jiang', ch:'姜', x:300, y:200, type:'mother', name:{en:'Jiang clan', zh:'姜姓'} },
+  { id:'M-ying', ch:'嬴', x:900, y:200, type:'mother', name:{en:'Ying clan', zh:'嬴姓'} },
+  { id:'M-zi',  ch:'子', x:850, y:450, type:'mother', name:{en:'Zi clan (Shang)', zh:'子姓（商）'} },
+  { id:'M-yao', ch:'姚', x:400, y:480, type:'mother', name:{en:'Yao clan', zh:'姚姓'} },
+  { id:'M-gui', ch:'妫', x:200, y:380, type:'mother', name:{en:'Gui clan', zh:'妫姓'} },
+  { id:'M-yun', ch:'妘', x:700, y:530, type:'mother', name:{en:'Yun clan', zh:'妘姓'} },
+  { id:'M-qi',  ch:'祁', x:1000,y:380, type:'mother', name:{en:'Qi clan', zh:'祁姓'} },
+];
+
+function buildNetworkSurnameNodes() {
+  // Place each top-30 surname in orbit around its mother clan
+  const motherCenter = {
+    '姬':[600,300], '姜':[300,200], '嬴':[900,200], '子':[850,450],
+    '姚':[400,480], '妫':[200,380], '妘':[700,530], '祁':[1000,380],
+    '曹':[850,450] // 曹 was a sub-clan of 子 — group with 子
+  };
+  const groups = {};
+  SURNAMES.forEach(s=>{
+    const mc = s.mother in motherCenter ? s.mother : '姬';
+    if (!groups[mc]) groups[mc] = [];
+    groups[mc].push(s);
+  });
+  const nodes = [];
+  Object.entries(groups).forEach(([mother, list])=>{
+    const [cx,cy] = motherCenter[mother];
+    list.forEach((s,i)=>{
+      const angle = (i / list.length) * 2 * Math.PI;
+      const r = 90 + (list.length > 6 ? 20 : 0);
+      nodes.push({
+        id:'S-'+s.ch, ch:s.ch, x:cx+Math.cos(angle)*r, y:cy+Math.sin(angle)*r,
+        type:'surname', surname:s,
+        edge: 'M-'+(mother==='曹'?'zi':{'姬':'ji','姜':'jiang','嬴':'ying','子':'zi','姚':'yao','妫':'gui','妘':'yun','祁':'qi'}[mother])
+      });
+    });
+  });
+  return nodes;
+}
+
+const TIMELINE = [
+  { t:'~1100 BCE', tZh:'约前 1100', name:{en:'Western Zhou clan-naming', zh:'西周宗氏制度'},
+    desc:{en:'The Zhou dynasty institutes the 姓+氏 (clan+lineage) system. Royal kin and meritorious officials are granted lineage names from places, official titles, or virtues. Most modern surnames trace back to this institutional moment.', zh:'周朝建立「姓+氏」制度。王室宗亲与功臣被赐以地名、官职、德行为氏。多数现代姓氏可追溯至这一制度时刻。'},
+    impact:{en:['First systematic surname creation','Eight ancient mother-clans become canonical','Surnames become heritable property'], zh:['第一次系统性姓氏创立','上古八姓被规范化','姓氏成为可继承资产']} },
+  { t:'221 BCE', tZh:'前 221', name:{en:'Qin unification', zh:'秦统一'},
+    desc:{en:'The Qin abolish the strict clan distinction (姓 vs 氏) — anyone can carry a surname. Combined with the destruction of the Han state (#17 above), it triggers many surname adaptations.', zh:'秦废除严格的「姓 / 氏」之分 —— 任何人可承姓氏。配合韩国（前 230）灭亡，触发大量姓氏改易。'},
+    impact:{en:['Surname becomes universal, not noble','State of Han survivors → 何 surname','Surname pool democratizes'], zh:['姓氏普及，不再为贵族独享','韩国遗民 → 何姓','姓氏池民主化']} },
+  { t:'755-763 CE', tZh:'755-763', name:{en:'An Lushan Rebellion', zh:'安史之乱'},
+    desc:{en:'The most disruptive event in pre-modern Chinese history for population distribution. 36 million people displaced; surviving northerners flee south. Permanent rebalancing of surnames toward Jiangnan.', zh:'前现代中国史上对人口分布最具颠覆性的事件。3600 万人流离失所；幸存北方人南逃。姓氏分布重心永久向江南倾斜。'},
+    impact:{en:['Largest single migration in 1500 years','Jiangnan becomes new surname center','Northern surname concentration halves'], zh:['1500 年来最大单次迁徙','江南成为新姓氏中心','北方姓氏集中度减半']} },
+  { t:'1127', tZh:'1127', name:{en:'Northern Song falls', zh:'北宋覆灭'},
+    desc:{en:'Jurchen Jin captures Kaifeng. The court flees south to Hangzhou. Massive aristocratic and intellectual migration carries surnames into Fujian and Guangdong for the first time at scale.', zh:'女真金军攻陷开封。朝廷南迁杭州。大批贵族与文人将姓氏首次大规模带入福建、广东。'},
+    impact:{en:['Surnames reach Fujian/Guangdong en masse','Hakka identity formation begins','Lineage records accelerate'], zh:['姓氏大规模到达闽粤','客家身份开始形成','宗谱编修加速']} },
+  { t:'1368-1644', tZh:'1368-1644', name:{en:'Ming dynasty + Hongwu repopulation', zh:'明朝 + 洪武移民'},
+    desc:{en:'Ming founder Zhu Yuanzhang systematically repopulates depopulated north China by moving families from Shanxi (which was over-populated and untouched by Mongol-era plagues). Modern north China DNA largely traces back to this state-organized migration.', zh:'朱元璋系统性以山西过密人口（未受蒙元瘟疫波及）重新人居北方。今日华北人 DNA 大致可追溯至此次国家组织的迁徙。'},
+    impact:{en:['~880,000 households relocated','Hongtong "Big Pagoda Tree" legend','Northern surname pool stabilizes'], zh:['约 88 万户被重新安置','洪洞"大槐树"传说','北方姓氏池稳定化']} },
+  { t:'1644-1911', tZh:'1644-1911', name:{en:'Qing Manchu rule + sinicization', zh:'清代满洲统治 + 汉化'},
+    desc:{en:'Manchu Bannermen sinicize over centuries; in late Qing, multi-syllable clan names are formally compressed to single-character Han surnames (戈, 关, 富, 那, 童, etc). Adds a distinct northeastern branch layer to many surnames.', zh:'满洲八旗汉化数百年；清末，多音节氏族名被正式压缩为单字汉姓（戈、关、富、那、童等）。为许多姓氏增添独立的东北分支层。'},
+    impact:{en:['~600 Manchu clans sinicize','Northeastern branches form','Surname diversity briefly increases'], zh:['约 600 个满洲氏族汉化','东北分支形成','姓氏多样性短暂上升']} },
+  { t:'1949', tZh:'1949', name:{en:'PRC household registration', zh:'中华人民共和国户籍登记'},
+    desc:{en:'Universal hukou (household registration) standardizes surname spelling and locks each citizen into a recorded surname identity. Many regional variants, alternative characters, and oral surnames are eliminated.', zh:'全民户籍制度标准化姓氏拼写，将每位公民锁定到一个登记姓氏身份。许多区域变体、异体字、口传姓氏被消除。'},
+    impact:{en:['Surname pool contracts ~10%','Bureaucratic standardization','Census data becomes possible'], zh:['姓氏池收缩约 10%','行政标准化','人口普查数据成为可能']} },
+  { t:'2010s+', tZh:'2010s+', name:{en:'Demographic transition + AI-era projections', zh:'人口转型 + AI 时代投射'},
+    desc:{en:'Sub-replacement fertility (~1.0 in 2024) means smaller cohorts inherit each surname. Internal migration toward 5 megacity clusters concentrates surname distributions. Looking forward: by 2100, top 50 surnames may cover 95%+ of the population.', zh:'低于替代水平的生育率（2024 年约 1.0）意味着每姓继承的人口规模缩小。内部向 5 大都市群迁徙使姓氏分布更集中。展望：到 2100 年，前 50 大姓可能覆盖 95%+ 人口。'},
+    impact:{en:['Smaller surnames at risk of extinction','Coastal concentration accelerates','Surname pool may shrink to ~3000 by 2100'], zh:['小姓面临消亡风险','沿海集中加速','姓氏池可能到 2100 年缩至约 3000 个']} },
+];
+
+const REGIONS = [
+  { cls:'r1', region:{en:'NORTH CHINA', zh:'华北'},
+    name:{en:'Yellow River core', zh:'黄河核心'},
+    top:['王','张','刘','李','赵','孙'],
+    desc:{en:'The original surname heartland. High concentration of royal-lineage surnames (王, 李, 刘, 赵). Mandarin-speaking. Surname diversity has narrowed since the Hongwu repopulation; ~12 surnames cover 50% of the regional population.', zh:'姓氏原乡。王室世系姓氏密集（王、李、刘、赵）。讲官话。自洪武移民以来姓氏多样性收窄；约 12 个姓占区域人口 50%。'},
+    dialect:{en:'Mandarin (北方官话) — 70% of all Chinese speakers', zh:'北方官话 —— 占华人 70% 的方言'} },
+  { cls:'r2', region:{en:'YANGTZE DELTA', zh:'长三角'},
+    name:{en:'Jiangnan literati zone', zh:'江南文化带'},
+    top:['王','陈','张','吴','徐','朱'],
+    desc:{en:'The center of gravity since the An Lushan southern crossing. High surname diversity due to multiple migration waves. Distinctive 吴, 徐, 朱 concentrations. Wu/Suzhou dialect.', zh:'安史南渡以来的重心。多次迁徙使姓氏多样性高。吴、徐、朱集中明显。吴方言（苏沪）。'},
+    dialect:{en:'Wu (吴语) — Shanghainese, Suzhouhua', zh:'吴语 —— 上海话、苏州话'} },
+  { cls:'r3', region:{en:'LINGNAN (south)', zh:'岭南'},
+    name:{en:'Cantonese coastal arc', zh:'粤语沿海弧'},
+    top:['陈','黄','梁','李','张','何'],
+    desc:{en:'陈 dominates (>10% locally). 黄, 梁 are distinctive. Cantonese-speaking; strong overseas diaspora to SE Asia and the West. Several surnames are nearly absent here (e.g. 王 ranks lower).', zh:'陈姓主导（本地占比 >10%）。黄、梁显著。讲粤语；东南亚与西方海外华人主体。部分姓氏在此罕见（如王排名较低）。'},
+    dialect:{en:'Cantonese (粤语) — Hong Kong, Guangzhou', zh:'粤语 —— 香港、广州'} },
+  { cls:'r4', region:{en:'FUJIAN/HOKKIEN', zh:'福建/闽语区'},
+    name:{en:'Fujianese coastal arc', zh:'闽语沿海弧'},
+    top:['林','陈','黄','张','李','王','吴'],
+    desc:{en:'林 (Lin) is the #1 surname here — exceptional in the country. Source of much overseas Chinese diaspora (Singapore, Malaysia, Philippines, Taiwan). Min/Hokkien dialect group.', zh:'林姓在此为第一 —— 全国例外。新马菲台海外华人主要来源。闽南方言群。'},
+    dialect:{en:'Min/Hokkien (闽语) — Hokkien, Teochew, Hainanese', zh:'闽语 —— 闽南话、潮州话、海南话'} },
+  { cls:'r5', region:{en:'NORTHEAST (东北)', zh:'东北'},
+    name:{en:'Manchurian sinicization layer', zh:'满洲汉化层'},
+    top:['王','李','张','刘','孙','于','马'],
+    desc:{en:'Surnames look "northern" but include a distinctive Manchu-sinicized substrate. Many bearers can trace ancestry to Banner registers. Regional dialect: Northeastern Mandarin.', zh:'姓氏外观「北方」，但含独特的满洲汉化底层。许多承载者可追溯至旗籍。方言：东北官话。'},
+    dialect:{en:'Northeastern Mandarin (东北官话)', zh:'东北官话'} },
+];
+
+const FUTURE = {
+  baseline: [
+    { when:{en:'2030', zh:'2030'}, name:{en:'Concentration accelerates', zh:'集中加速'},
+      desc:{en:'Top 30 surnames cover <strong>~55%</strong> of population (vs 52% today). Internal migration to coastal megacities pulls surnames out of inland provinces.', zh:'前 30 大姓覆盖<strong>约 55%</strong> 人口（今日为 52%）。内部向沿海大都市迁徙使姓氏脱离内陆。'},
+      deltas:[ {ch:'王', delta:'+0.1%', up:true}, {ch:'陈', delta:'+0.2%', up:true}, {ch:'稀姓', delta:'-15%', up:false}, {ch:'内陆', delta:'-12%', up:false} ] },
+    { when:{en:'2050', zh:'2050'}, name:{en:'Population peaks then declines', zh:'人口达峰后下降'},
+      desc:{en:'Total population ~1.3B then declining. Sub-replacement fertility means each smaller surname loses bearers faster than larger ones (smaller pool = higher extinction probability per generation).', zh:'人口总量约 13 亿后开始下降。低于替代水平生育率使小姓比大姓流失更快（池小 = 每代灭绝概率更高）。'},
+      deltas:[ {ch:'王/李/张', delta:'stable', up:true}, {ch:'pop <100K', delta:'-30%', up:false}, {ch:'rural', delta:'-25%', up:false}, {ch:'top 50', delta:'+5%', up:true} ] },
+    { when:{en:'2080', zh:'2080'}, name:{en:'Surname concentration plateau', zh:'姓氏集中达高位'},
+      desc:{en:'Top 50 surnames cover <strong>~85%</strong>. Approximately <strong>1,500-2,000 surnames</strong> have gone extinct (no living bearers). Coastal megacities hold half of all bearers of any surname.', zh:'前 50 大姓覆盖<strong>约 85%</strong>。约 <strong>1500-2000 个姓氏</strong>已灭绝（无在世承载者）。沿海大都市占任何姓氏全部承载者的一半。'},
+      deltas:[ {ch:'top 50', delta:'85%', up:true}, {ch:'extinct', delta:'+1500', up:false}, {ch:'coastal', delta:'50%+', up:true}, {ch:'rural %', delta:'30%', up:false} ] },
+    { when:{en:'2100', zh:'2100'}, name:{en:'Stabilized, smaller surname pool', zh:'稳定的较小姓氏池'},
+      desc:{en:'Total population ~800M-1B. Surname pool stabilizes at ~3,500-4,000 (vs ~6,000 today). The largest 100 cover 95%+ of mainland population.', zh:'人口总量约 8-10 亿。姓氏池稳定在约 3500-4000（今日约 6000）。前 100 大姓覆盖大陆人口 95%+。'},
+      deltas:[ {ch:'pool', delta:'~3,800', up:false}, {ch:'top 100', delta:'95%', up:true}, {ch:'extinct', delta:'~2,000', up:false}, {ch:'pop', delta:'~900M', up:false} ] },
+  ],
+  diaspora: [
+    { when:{en:'2030', zh:'2030'}, name:{en:'Diaspora concentration', zh:'海外集中'},
+      desc:{en:'Overseas Chinese surnames re-concentrate. <strong>陈, 林, 黄, 王, 李</strong> already dominate Singapore, Malaysia, Indonesia. By 2030, top 20 surnames cover 60% of overseas Chinese.', zh:'海外华人姓氏再集中。<strong>陈、林、黄、王、李</strong>已主导新加坡、马来西亚、印度尼西亚。到 2030 年，前 20 大姓覆盖海外华人 60%。'},
+      deltas:[ {ch:'陈 (overseas)', delta:'+0.3%', up:true}, {ch:'林 (overseas)', delta:'+0.5%', up:true}, {ch:'rare overseas', delta:'-20%', up:false}, {ch:'1st-gen new', delta:'+10%', up:true} ] },
+    { when:{en:'2080', zh:'2080'}, name:{en:'Cross-cultural surname adoption', zh:'跨文化姓氏吸纳'},
+      desc:{en:'Half of overseas Chinese descendants in mixed-heritage families. Many adopt non-Chinese surnames (Western, mixed). The "Chinese surname pool" overseas becomes a smaller fraction of the actual Chinese-ancestry population.', zh:'海外华裔后代半数在混合血统家庭中。许多人采用非中文姓氏（西式、混合）。海外「中文姓氏池」成为实际华裔人口的较小子集。'},
+      deltas:[ {ch:'mixed-heritage', delta:'50%+', up:true}, {ch:'Chinese-only', delta:'shrinking', up:false}, {ch:'identity bond', delta:'cultural', up:true}, {ch:'genealogy', delta:'digital', up:true} ] },
+  ],
+};
+
+/* ════════════════════════ I18N ════════════════════════ */
+function isZh(){ return document.body.classList.contains('zh'); }
+function applyLang(lang){
+  document.body.classList.toggle('zh', lang==='zh');
+  localStorage.setItem('sa-lang', lang);
+  document.documentElement.lang = lang==='zh' ? 'zh-CN' : 'en';
+  document.getElementById('lang-btn').textContent = lang==='zh' ? 'EN' : '中文';
+  document.querySelectorAll('[data-en], [data-zh]').forEach(el=>{
+    if (el.tagName === 'INPUT' || el.tagName === 'TEXTAREA') return;
+    const txt = lang==='zh' ? el.getAttribute('data-zh') : el.getAttribute('data-en');
+    if (txt != null) el.innerHTML = txt;
+  });
+  document.querySelectorAll('input[data-en-placeholder]').forEach(el=>{
+    el.placeholder = lang==='zh' ? el.dataset.zhPlaceholder : el.dataset.enPlaceholder;
+  });
+  document.querySelectorAll('option[data-en], option[data-zh]').forEach(o=>{
+    o.textContent = lang==='zh' ? (o.getAttribute('data-zh') || o.textContent) : (o.getAttribute('data-en') || o.textContent);
+  });
+  renderDB(); renderDistPicks(); renderDist(curDistSn); renderMigControls(); renderMig(curMig); renderNetwork(); renderTimeline(); renderCulture(); renderCmpPickers(); renderCmp(); renderExp(); renderFP();
+}
+document.getElementById('lang-btn').onclick=()=>applyLang(isZh()?'en':'zh');
+
+/* ════════════════════════ MODULE 1 — DATABASE ════════════════════════ */
+let dbSearch = '', dbSort = 'rank';
+function renderDB(){
+  const lang = isZh()?'zh':'en';
+  const head = `<div class="db-row head">
+    <div data-en="Rank" data-zh="排">#</div>
+    <div data-en="Char" data-zh="字"></div>
+    <div data-en="Surname" data-zh="姓氏"></div>
+    <div data-en="Pop %" data-zh="人口 %" style="text-align:right;"></div>
+    <div data-en="Share" data-zh="占比"></div>
+    <div data-en="Origin" data-zh="起源"></div>
+    <div data-en="Era" data-zh="年代"></div>
+  </div>`;
+  let list = SURNAMES.filter(s=>{
+    if (!dbSearch) return true;
+    const q = dbSearch.toLowerCase();
+    return s.ch===dbSearch || s.py.toLowerCase().includes(q) || s.en.toLowerCase().includes(q);
+  });
+  if (dbSort === 'alpha') list = [...list].sort((a,b)=>a.py.localeCompare(b.py));
+  else if (dbSort === 'origin') list = [...list].sort((a,b)=>a.ori.localeCompare(b.ori));
+  const rows = list.map(s=>`
+    <div class="db-row" data-ch="${s.ch}">
+      <div class="rank">${s.r}</div>
+      <div class="ch">${s.ch}</div>
+      <div class="name">${s.en}<small>${s.py}</small></div>
+      <div class="pop">${s.pop.toFixed(2)}%</div>
+      <div><div class="meter"><div style="width:${(s.pop/7.4)*100}%;"></div></div></div>
+      <div class="origin">${ORIGIN_LABELS[s.ori][lang]}</div>
+      <div class="era">${s.era[lang]}</div>
+    </div>
+  `).join('');
+  document.getElementById('db-table').innerHTML = head + rows;
+  document.querySelectorAll('.db-row[data-ch]').forEach(el=>el.onclick=()=>{
+    const ch = el.dataset.ch;
+    curDistSn = ch; renderDist(ch);
+    document.getElementById('distribution').scrollIntoView({behavior:'smooth'});
+  });
+}
+document.getElementById('db-search').addEventListener('input', e=>{ dbSearch = e.target.value; renderDB(); });
+document.getElementById('db-sort').addEventListener('change', e=>{ dbSort = e.target.value; renderDB(); });
+
+/* ════════════════════════ MODULE 2 — DISTRIBUTION ════════════════════════ */
+let curDistSn = '王';
+function renderDistPicks(){
+  const lang = isZh()?'zh':'en';
+  const top = SURNAMES.slice(0,12);
+  document.getElementById('dist-pick').innerHTML = top.map(s=>
+    `<button class="${s.ch===curDistSn?'active':''}" data-ch="${s.ch}">${s.ch}</button>`).join('');
+  document.querySelectorAll('.dist-pick button').forEach(b=>b.onclick=()=>{ curDistSn=b.dataset.ch; renderDist(curDistSn); });
+}
+function renderDist(ch){
+  curDistSn = ch;
+  const lang = isZh()?'zh':'en';
+  const sn = SURNAMES.find(s=>s.ch===ch);
+  const concentratedIn = SURNAME_PROV[ch] || [];
+  // SVG: render China outline + heat dots
+  let html = `<path d="M 80 100 Q 200 80 320 100 Q 440 80 540 110 Q 580 160 570 230 Q 580 320 540 380 Q 480 430 400 440 Q 320 450 260 440 Q 180 430 130 380 Q 80 310 75 220 Q 75 150 80 100 Z" fill="none" stroke="rgba(232,216,182,.18)" stroke-width="1.2" stroke-dasharray="3 4"/>`;
+  PROVINCES.forEach(p=>{
+    const idx = concentratedIn.indexOf(p.id);
+    const isHi = idx >= 0;
+    const intensity = isHi ? (1 - idx/concentratedIn.length) : 0;
+    const r = isHi ? 6 + intensity*10 : 2;
+    const opacity = isHi ? .35 + intensity*.5 : .25;
+    const fill = isHi ? '#d4a956' : 'rgba(232,216,182,.2)';
+    html += `<circle cx="${p.x}" cy="${p.y}" r="${r}" fill="${fill}" opacity="${opacity}" stroke="${isHi?'#d4a956':'transparent'}" stroke-width="${isHi?1.2:0}"/>`;
+    if (isHi) html += `<text x="${p.x}" y="${p.y+r+11}" text-anchor="middle" fill="#e8d8b6" font-family="IBM Plex Sans" font-size="9" font-weight="500">${p.name[lang]}</text>`;
+  });
+  // Mark surname character at center
+  html += `<text x="540" y="50" text-anchor="end" fill="#d4a956" font-family="Noto Serif SC" font-size="32" font-weight="700">${ch}</text>`;
+  html += `<text x="540" y="72" text-anchor="end" fill="rgba(232,216,182,.6)" font-family="EB Garamond" font-style="italic" font-size="13">${sn.py} · ${sn.pop.toFixed(2)}%</text>`;
+  document.getElementById('dist-svg').innerHTML = html;
+  // Narrative
+  const provNames = sn.prov.map(name=>{
+    const isCity = name.includes('(');
+    return isCity ? name : (lang==='zh' ? (PROVINCES.find(p=>p.name.en===name)?.name.zh || name) : name);
+  });
+  document.getElementById('dist-narr').innerHTML = lang==='zh'
+    ? `<strong>${ch} (${sn.py})</strong> 占人口 <strong>${sn.pop.toFixed(2)}%</strong>，主要集中于 <strong>${provNames.slice(0,3).join('、')}</strong>。${sn.desc.zh}`
+    : `<strong>${ch} (${sn.py})</strong> covers <strong>${sn.pop.toFixed(2)}%</strong> of the population, concentrated in <strong>${provNames.slice(0,3).join(', ')}</strong>. ${sn.desc.en}`;
+  document.getElementById('dist-stats').innerHTML = `
+    <div class="dist-stat"><div class="k" data-en="Population %" data-zh="人口占比"></div><div class="v">${sn.pop.toFixed(2)}%</div></div>
+    <div class="dist-stat"><div class="k" data-en="Rank" data-zh="排名"></div><div class="v">#${sn.r}</div></div>
+    <div class="dist-stat"><div class="k" data-en="Origin pathway" data-zh="起源路径"></div><div class="v" style="font-size:.94rem;">${ORIGIN_LABELS[sn.ori][lang]}</div></div>
+    <div class="dist-stat"><div class="k" data-en="Mother clan" data-zh="母姓"></div><div class="v" style="font-family:'Noto Serif SC',serif;">${sn.mother}</div></div>
+  `;
+  // Re-translate stat labels post-injection
+  document.querySelectorAll('#dist-stats [data-en], #dist-stats [data-zh]').forEach(el=>{
+    const txt = lang==='zh' ? el.getAttribute('data-zh') : el.getAttribute('data-en');
+    if (txt != null) el.innerHTML = txt;
+  });
+}
+
+/* ════════════════════════ MODULE 3 — MIGRATION ════════════════════════ */
+let curMig = 'han';
+function renderMigControls(){
+  const lang = isZh()?'zh':'en';
+  document.getElementById('mig-controls').innerHTML = MIGRATIONS.map(m=>
+    `<button class="mig-tab ${m.id===curMig?'active':''}" data-id="${m.id}">${m.name[lang]}</button>`).join('');
+  document.querySelectorAll('.mig-tab').forEach(b=>b.onclick=()=>{ curMig=b.dataset.id; renderMigControls(); renderMig(curMig); });
+}
+function renderMig(id){
+  const lang = isZh()?'zh':'en';
+  const m = MIGRATIONS.find(x=>x.id===id);
+  const colorMap = { gold:'#d4a956', cinnabar:'#c64238', plum:'#9c5b7a', azure:'#6c8db8', jade:'#7fa890' };
+  // Outline (approximate China)
+  let html = `<path d="M 280 120 Q 360 90 440 110 Q 540 80 620 110 Q 720 100 820 130 Q 880 150 920 220 Q 960 300 940 380 Q 920 460 870 510 Q 800 540 720 540 Q 620 540 540 520 Q 460 500 400 480 Q 340 460 290 410 Q 240 350 250 270 Q 260 180 280 120 Z" fill="none" stroke="rgba(232,216,182,.12)" stroke-width="1.5" stroke-dasharray="3 5"/>`;
+  // Province dots (subdued background)
+  const provLayout = [
+    {x:420,y:260,name:{en:'Henan',zh:'河南'}},
+    {x:520,y:290,name:{en:'Shandong',zh:'山东'}},
+    {x:440,y:180,name:{en:'Hebei',zh:'河北'}},
+    {x:380,y:200,name:{en:'Shanxi',zh:'山西'}},
+    {x:630,y:360,name:{en:'Jiangsu',zh:'江苏'}},
+    {x:680,y:420,name:{en:'Zhejiang',zh:'浙江'}},
+    {x:560,y:400,name:{en:'Anhui',zh:'安徽'}},
+    {x:455,y:140,name:{en:'Liaoning',zh:'辽宁'}},
+    {x:495,y:115,name:{en:'Jilin',zh:'吉林'}},
+    {x:510,y:75,name:{en:'Heilongjiang',zh:'黑龙江'}},
+    {x:330,y:225,name:{en:'Shaanxi',zh:'陕西'}},
+    {x:280,y:280,name:{en:'Sichuan',zh:'四川'}},
+    {x:410,y:330,name:{en:'Jiangxi',zh:'江西'}},
+    {x:455,y:355,name:{en:'Fujian',zh:'福建'}},
+    {x:395,y:395,name:{en:'Guangdong',zh:'广东'}},
+    {x:495,y:380,name:{en:'Taiwan',zh:'台湾'}},
+    {x:425,y:165,name:{en:'Beijing',zh:'北京'}},
+  ];
+  provLayout.forEach(p=>{
+    html += `<circle cx="${p.x}" cy="${p.y}" r="3" fill="rgba(232,216,182,.4)"/>`;
+    html += `<text x="${p.x}" y="${p.y-7}" text-anchor="middle" fill="rgba(232,216,182,.55)" font-family="IBM Plex Sans" font-size="10">${p.name[lang]}</text>`;
+  });
+  // Migration arrows
+  m.arrows.forEach(a=>{
+    const c = colorMap[a.c];
+    const dx = a.t[0]-a.f[0], dy = a.t[1]-a.f[1];
+    const cx = (a.f[0]+a.t[0])/2 + dx*0.05, cy = (a.f[1]+a.t[1])/2 - 30;
+    const len = Math.sqrt(dx*dx+dy*dy);
+    const ux = dx/len, uy = dy/len;
+    const ax = a.t[0] - ux*16, ay = a.t[1] - uy*16;
+    const px = -uy, py = ux;
+    html += `<path d="M ${a.f[0]} ${a.f[1]} Q ${cx} ${cy} ${a.t[0]} ${a.t[1]}" fill="none" stroke="${c}" stroke-width="2.4" opacity="0.9"/>`;
+    html += `<polygon points="${ax+px*6},${ay+py*6} ${ax-px*6},${ay-py*6} ${a.t[0]-ux*4},${a.t[1]-uy*4}" fill="${c}"/>`;
+    html += `<circle cx="${a.f[0]}" cy="${a.f[1]}" r="6" fill="${c}" opacity="0.5"/>`;
+  });
+  document.getElementById('mig-svg').innerHTML = html;
+  // Info
+  document.getElementById('mig-info').innerHTML = `
+    <div class="when">${m.when[lang]}</div>
+    <h5>${m.name[lang]}</h5>
+    <p>${m.desc[lang]}</p>
+    <div class="stats">
+      ${m.stats.map(s=>`<div class="mig-stat"><div class="k">${s.k[lang]}</div><div class="v">${s.v[lang]}</div></div>`).join('')}
+    </div>
+  `;
+}
+
+/* ════════════════════════ MODULE 4 — NETWORK ════════════════════════ */
+let curNetActive = null;
+function renderNetwork(){
+  const lang = isZh()?'zh':'en';
+  const allNodes = [...NETWORK_NODES, ...buildNetworkSurnameNodes()];
+  const svg = document.getElementById('gg-svg');
+  let html = '';
+  // Edges: surname → mother
+  const surnameNodes = allNodes.filter(n=>n.type==='surname');
+  surnameNodes.forEach(n=>{
+    const m = allNodes.find(x=>x.id===n.edge);
+    if (!m) return;
+    const isHi = curNetActive===n.id || curNetActive===m.id;
+    html += `<line x1="${n.x}" y1="${n.y}" x2="${m.x}" y2="${m.y}" stroke="${isHi?'#d4a956':'rgba(232,216,182,.12)'}" stroke-width="${isHi?1.5:0.8}" opacity="${isHi?.85:.45}"/>`;
+  });
+  // Mother nodes
+  allNodes.filter(n=>n.type==='mother').forEach(n=>{
+    const isAct = curNetActive === n.id;
+    const r = isAct ? 28 : 22;
+    html += `<g class="ng-node" data-id="${n.id}" style="cursor:pointer;">
+      <circle cx="${n.x}" cy="${n.y}" r="${r}" fill="${isAct?'#c64238':'#1f1610'}" stroke="#c64238" stroke-width="${isAct?2.5:1.5}"/>
+      <text x="${n.x}" y="${n.y+5}" text-anchor="middle" fill="${isAct?'#e8d8b6':'#c64238'}" font-family="Noto Serif SC" font-size="${isAct?20:16}" font-weight="700" pointer-events="none">${n.ch}</text>
+    </g>`;
+  });
+  // Surname nodes
+  surnameNodes.forEach(n=>{
+    const isAct = curNetActive === n.id;
+    const r = isAct ? 18 : 14;
+    html += `<g class="ng-node" data-id="${n.id}" style="cursor:pointer;">
+      <circle cx="${n.x}" cy="${n.y}" r="${r}" fill="${isAct?'#d4a956':'#2a1f17'}" stroke="${isAct?'#d4a956':'rgba(212,169,86,.5)'}" stroke-width="${isAct?2:1.2}"/>
+      <text x="${n.x}" y="${n.y+5}" text-anchor="middle" fill="${isAct?'#160d08':'#e8d8b6'}" font-family="Noto Serif SC" font-size="${isAct?14:12}" font-weight="700" pointer-events="none">${n.ch}</text>
+    </g>`;
+  });
+  svg.innerHTML = html;
+  svg.querySelectorAll('.ng-node').forEach(g=>g.onclick=()=>{ curNetActive = g.dataset.id; renderNetwork(); showGGInfo(g.dataset.id); });
+  // Center label
+  if (!curNetActive) document.getElementById('gg-info').classList.remove('show');
+}
+function showGGInfo(id){
+  const lang = isZh()?'zh':'en';
+  const allNodes = [...NETWORK_NODES, ...buildNetworkSurnameNodes()];
+  const n = allNodes.find(x=>x.id===id);
+  if (!n) return;
+  const info = document.getElementById('gg-info');
+  if (n.type==='mother') {
+    const children = allNodes.filter(x=>x.type==='surname' && x.edge===id);
+    info.innerHTML = `
+      <div class="ch-name">${n.ch}</div>
+      <div class="name">${n.name[lang]} · ${lang==='zh'?'上古母姓':'ancient mother-clan'}</div>
+      <p>${lang==='zh' ? `${n.ch}姓是上古八姓之一，为多个现代姓氏的共同祖先。` : `${n.name.en} is one of the eight ancient mother-clans, common ancestor of multiple modern surnames.`}</p>
+      <div class="links"><strong>${lang==='zh'?'分支至':'Branches into'}:</strong> ${children.map(c=>c.ch).join(' · ')}</div>
+    `;
+  } else {
+    const sn = n.surname;
+    const mother = allNodes.find(x=>x.id===n.edge);
+    info.innerHTML = `
+      <div class="ch-name">${sn.ch}</div>
+      <div class="name">${sn.en} · ${sn.py} · #${sn.r} · ${sn.pop.toFixed(2)}%</div>
+      <p>${sn.desc[lang]}</p>
+      <div class="links"><strong>${lang==='zh'?'母姓':'Mother clan'}:</strong> ${mother?mother.ch:'?'} · <strong>${lang==='zh'?'起源':'Origin'}:</strong> ${ORIGIN_LABELS[sn.ori][lang]}</div>
+    `;
+  }
+  info.classList.add('show');
+}
+
+/* ════════════════════════ MODULE 5 — TIMELINE ════════════════════════ */
+let curTL = 0;
+function renderTimeline(){
+  const lang = isZh()?'zh':'en';
+  document.getElementById('tl-axis').innerHTML = TIMELINE.map((e,i)=>{
+    const pct = (i/(TIMELINE.length-1))*100;
+    return `<div class="tl-event ${i===curTL?'active':''}" data-i="${i}" style="left:${pct}%;">
+      <div class="tl-event-label">${lang==='zh'?e.tZh:e.t}<small>${e.name[lang].split('·')[0].split('+')[0].trim().slice(0,12)}</small></div>
+    </div>`;
+  }).join('');
+  document.querySelectorAll('.tl-event').forEach(d=>d.onclick=()=>{ curTL=+d.dataset.i; renderTimeline(); });
+  const e = TIMELINE[curTL];
+  document.getElementById('tl-detail').innerHTML = `
+    <div>
+      <div class="when">${lang==='zh'?e.tZh:e.t}</div>
+      <div class="title">${e.name[lang]}</div>
+    </div>
+    <div class="body">
+      <p>${e.desc[lang]}</p>
+      <h5>${lang==='zh'?'对姓氏池的影响':'Impact on surname pool'}</h5>
+      <ul>${(lang==='zh'?e.impact.zh:e.impact.en).map(x=>`<li>${x}</li>`).join('')}</ul>
+    </div>
+  `;
+}
+
+/* ════════════════════════ MODULE 6 — CULTURE ════════════════════════ */
+function renderCulture(){
+  const lang = isZh()?'zh':'en';
+  document.getElementById('cul-stage').innerHTML = REGIONS.map(r=>`
+    <div class="cul-card ${r.cls}">
+      <div class="region">${r.region[lang]}</div>
+      <h5>${r.name[lang]}</h5>
+      <div class="top-surnames">${r.top.map(t=>`<span class="ts">${t}</span>`).join('')}</div>
+      <p>${r.desc[lang]}</p>
+      <div class="dialect">${r.dialect[lang]}</div>
+    </div>
+  `).join('');
+}
+
+/* ════════════════════════ MODULE 7 — COMPARE ════════════════════════ */
+function renderCmpPickers(){
+  const lang = isZh()?'zh':'en';
+  const opts = SURNAMES.map(s=>`<option value="${s.ch}">${s.ch} (${s.py})</option>`).join('');
+  const a = document.getElementById('cmp-a'), b = document.getElementById('cmp-b');
+  const ca = a.value || '王', cb = b.value || '陈';
+  a.innerHTML = opts; b.innerHTML = opts;
+  a.value = ca; b.value = cb;
+  a.onchange = renderCmp; b.onchange = renderCmp;
+}
+function renderCmp(){
+  const lang = isZh()?'zh':'en';
+  const a = SURNAMES.find(s=>s.ch===document.getElementById('cmp-a').value);
+  const b = SURNAMES.find(s=>s.ch===document.getElementById('cmp-b').value);
+  if (!a || !b) return;
+  const axes = [
+    { k:{en:'Pinyin', zh:'拼音'}, va:a.py, vb:b.py },
+    { k:{en:'Population %', zh:'人口占比'}, va:a.pop+'%', vb:b.pop+'%' },
+    { k:{en:'Rank', zh:'排名'}, va:'#'+a.r, vb:'#'+b.r },
+    { k:{en:'Origin pathway', zh:'起源路径'}, va:ORIGIN_LABELS[a.ori][lang], vb:ORIGIN_LABELS[b.ori][lang] },
+    { k:{en:'Era of first record', zh:'首次记载年代'}, va:a.era[lang], vb:b.era[lang] },
+    { k:{en:'Mother clan', zh:'母姓'}, va:a.mother, vb:b.mother },
+    { k:{en:'Same mother clan?', zh:'同源母姓？'}, va: a.mother===b.mother ? (lang==='zh'?'是 — 共祖':'Yes — shared ancestry') : (lang==='zh'?'否':'No'), vb:'' },
+    { k:{en:'Top provinces', zh:'主要省份'}, va:a.prov.slice(0,3).join(', '), vb:b.prov.slice(0,3).join(', ') },
+    { k:{en:'Origin description', zh:'起源说明'}, va:a.desc[lang].slice(0,140)+'…', vb:b.desc[lang].slice(0,140)+'…' },
+  ];
+  document.getElementById('cmp-table').innerHTML = axes.map(ax=>{
+    if (ax.k.en === 'Same mother clan?') {
+      return `<div class="cmp-row" style="grid-template-columns:1fr;">
+        <div class="cmp-cell" style="text-align:center;font-style:italic;color:${a.mother===b.mother?'var(--gold)':'var(--paper-2)'};">
+          ${ax.k[lang]}: <strong>${ax.va}</strong>
+        </div>
+      </div>`;
+    }
+    return `<div class="cmp-row">
+      <div class="cmp-cell a">${ax.va}</div>
+      <div class="cmp-cell label">${ax.k[lang]}</div>
+      <div class="cmp-cell b">${ax.vb}</div>
+    </div>`;
+  }).join('');
+}
+
+/* ════════════════════════ MODULE 8 — EXPLORE ════════════════════════ */
+function renderExp(){
+  const lang = isZh()?'zh':'en';
+  const q = document.getElementById('exp-input').value.trim().toLowerCase();
+  let results = SURNAMES;
+  if (q) {
+    results = SURNAMES.filter(s=>{
+      if (s.ch === q) return true;
+      if (s.py.toLowerCase().includes(q)) return true;
+      if (s.en.toLowerCase().includes(q)) return true;
+      if (s.prov.some(p=>p.toLowerCase().includes(q))) return true;
+      if (s.era.en.toLowerCase().includes(q)) return true;
+      if (s.desc.en.toLowerCase().includes(q)) return true;
+      return false;
+    });
+  }
+  if (results.length === 0) {
+    document.getElementById('exp-results').innerHTML = `<div class="exp-empty">${lang==='zh'?'未找到匹配。':'No matches found.'}</div>`;
+    return;
+  }
+  document.getElementById('exp-results').innerHTML = results.map(s=>`
+    <div class="exp-card" data-ch="${s.ch}">
+      <div class="ch">${s.ch}</div>
+      <div class="py">${s.py} · ${s.en}</div>
+      <div class="pop">#${s.r} · ${s.pop.toFixed(2)}%</div>
+    </div>
+  `).join('');
+  document.querySelectorAll('.exp-card').forEach(el=>el.onclick=()=>{
+    curDistSn = el.dataset.ch; renderDist(curDistSn);
+    document.getElementById('distribution').scrollIntoView({behavior:'smooth'});
+  });
+}
+document.getElementById('exp-input').addEventListener('input', renderExp);
+document.getElementById('exp-btn').onclick = renderExp;
+
+/* ════════════════════════ MODULE 9 — FUTURE ════════════════════════ */
+let curFP = 'baseline';
+function renderFP(){
+  const lang = isZh()?'zh':'en';
+  const tabs = [
+    {id:'baseline', en:'Mainland baseline', zh:'大陆基线'},
+    {id:'diaspora', en:'Diaspora projection', zh:'海外投射'},
+  ];
+  document.getElementById('fp-tabs').innerHTML = tabs.map(t=>
+    `<button class="fp-tab ${t.id===curFP?'active':''}" data-id="${t.id}">${t[lang]}</button>`).join('');
+  document.querySelectorAll('.fp-tab').forEach(b=>b.onclick=()=>{ curFP=b.dataset.id; renderFP(); });
+  document.getElementById('fp-grid').innerHTML = FUTURE[curFP].map(f=>`
+    <div class="fp-card">
+      <div class="when">${f.when[lang]}</div>
+      <h5>${f.name[lang]}</h5>
+      <p>${f.desc[lang]}</p>
+      <div class="deltas">
+        ${f.deltas.map(d=>`<div class="fp-delta"><div class="k">${d.ch}</div><div class="v ${d.up?'up':'dn'}">${d.up?'▲':'▼'} ${d.delta}</div></div>`).join('')}
+      </div>
+    </div>
+  `).join('');
+}
+
+/* ════════════════════════ INIT ════════════════════════ */
+applyLang(localStorage.getItem('sa-lang') || 'en');
+
+const io = new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting && e.target.classList.add('in')), {threshold:.12});
+document.querySelectorAll('.section-head, .db-stage, .dist-stage, .mig-stage, .gg-stage, .tl-stage, .cul-stage, .cmp-stage, .exp-stage, .fp-stage').forEach(el=>{
+  el.classList.add('fadeup'); io.observe(el);
+});
+</script>
+</body>
+</html>
